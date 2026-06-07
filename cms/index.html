@@ -1,0 +1,1846 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Liberty CMS — content for Liberty Family Church</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg: #F7F3EB;
+    --bg-2: #EFE6D2;
+    --bg-3: #E5DABF;
+    --panel: #ffffff;
+    --panel-2: #FBF8F1;
+    --ink: #161412;
+    --ink-2: #2a2622;
+    --ink-mute: #6b6358;
+    --ink-soft: #8b8275;
+    --gold: #C8A24D;
+    --gold-deep: #A4823A;
+    --gold-light: #E5C97D;
+    --olive: #78866B;
+    --terracotta: #C97B63;
+    --green: #5d8a5a;
+    --amber: #c98b3c;
+    --line: rgba(22,20,18,.10);
+    --line-2: rgba(22,20,18,.06);
+    --line-strong: rgba(22,20,18,.18);
+    --display: 'Instrument Serif', 'Times New Roman', serif;
+    --body: 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:var(--body);font-weight:400;line-height:1.5;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    font-size:14px;
+  }
+  button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+  button{cursor:pointer;border:none;background:none;padding:0}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--gold);color:#161412}
+  img{max-width:100%;display:block}
+
+  /* ============ APP SHELL ============ */
+  .app{
+    display:grid;
+    grid-template-columns: 244px 1fr;
+    grid-template-rows: 52px 1fr;
+    grid-template-areas:
+      "side  top"
+      "side  main";
+    height: 100vh;
+    width: 100vw;
+  }
+
+  /* Top bar */
+  .top{
+    grid-area: top;
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 0 24px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+    gap: 24px;
+  }
+  .crumbs{
+    display:flex; align-items:center; gap:8px;
+    font-size:13px; color:var(--ink-mute);
+  }
+  .crumbs .sep{ color: var(--ink-soft); opacity:.5 }
+  .crumbs .current{ color:var(--ink); font-weight:500 }
+
+  .top-actions{ display:flex; align-items:center; gap:8px }
+  .top-search{
+    position:relative; width: 280px;
+  }
+  .top-search input{
+    width:100%; height:32px;
+    padding: 0 12px 0 32px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: var(--panel-2);
+    outline: none;
+    font-size: 13px;
+  }
+  .top-search input:focus{ border-color: var(--gold); background: #fff }
+  .top-search .icon{
+    position:absolute; left:10px; top:50%; transform:translateY(-50%);
+    color: var(--ink-soft);
+  }
+  .top-search .kbd{
+    position:absolute; right:8px; top:50%; transform:translateY(-50%);
+    font-family:var(--mono); font-size:10.5px;
+    padding: 2px 5px; border-radius:3px;
+    background: #fff; border:1px solid var(--line);
+    color: var(--ink-soft);
+  }
+
+  .btn{
+    display:inline-flex; align-items:center; gap:7px;
+    height: 32px;
+    padding: 0 14px;
+    border-radius: 6px;
+    font-size: 13px; font-weight: 500;
+    border: 1px solid transparent;
+    transition: background .15s, border-color .15s, color .15s;
+    white-space: nowrap;
+  }
+  .btn-ghost{ background: transparent; color: var(--ink); border-color: var(--line) }
+  .btn-ghost:hover{ background: var(--panel-2); border-color: var(--line-strong) }
+  .btn-ink{ background: var(--ink); color: var(--bg) }
+  .btn-ink:hover{ background: #000 }
+  .btn-gold{ background: var(--gold); color: var(--ink) }
+  .btn-gold:hover{ background: var(--gold-light) }
+  .btn-sm{ height:28px; padding: 0 10px; font-size: 12.5px }
+
+  .avatar{
+    width:30px; height:30px; border-radius:50%;
+    background: var(--terracotta); color:#fff;
+    display:grid; place-items:center;
+    font-family:var(--display); font-style:italic; font-size:16px;
+    padding-bottom:1px;
+    border: 1px solid rgba(255,255,255,.6);
+    box-shadow: 0 0 0 1px var(--line);
+  }
+
+  /* Sidebar */
+  .side{
+    grid-area: side;
+    background: #1a1714;
+    color: rgba(247,243,235,.8);
+    display:flex; flex-direction:column;
+    border-right: 1px solid rgba(0,0,0,.4);
+  }
+  .side-brand{
+    padding: 14px 18px;
+    display:flex; align-items:center; gap:10px;
+    border-bottom: 1px solid rgba(247,243,235,.07);
+  }
+  .side-brand .mark{
+    width: 26px; height:26px; border-radius:50%;
+    background: var(--gold); color: var(--ink);
+    display:grid; place-items:center;
+    font-family:var(--display); font-style:italic; font-size:16px;
+    padding-bottom:1px;
+  }
+  .side-brand .name{
+    display:flex; flex-direction:column; gap:1px; line-height:1;
+  }
+  .side-brand .name .a{ font-family:var(--display); font-size:16px; color:var(--bg) }
+  .side-brand .name .b{ font-size:9px; letter-spacing:.22em; text-transform:uppercase; color:rgba(247,243,235,.45); font-weight:500 }
+  .side-brand .switch{
+    margin-left:auto; color:rgba(247,243,235,.4); font-size:12px;
+    padding: 4px 6px; border-radius:4px;
+  }
+  .side-brand .switch:hover{ background: rgba(247,243,235,.06); color: var(--bg) }
+
+  .side-section{
+    padding: 14px 12px 6px;
+    font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase;
+    color: rgba(247,243,235,.4); font-weight: 600;
+  }
+  .side-nav{ display:flex; flex-direction:column; gap:1px; padding: 0 8px }
+  .side-link{
+    display:flex; align-items:center; gap:10px;
+    padding: 7px 10px; border-radius: 5px;
+    color: rgba(247,243,235,.7);
+    font-size: 13px; font-weight: 500;
+    cursor: pointer;
+    transition: background .12s, color .12s;
+  }
+  .side-link:hover{ background: rgba(247,243,235,.05); color: var(--bg) }
+  .side-link.active{ background: rgba(200,162,77,.16); color: var(--bg) }
+  .side-link.active .ico{ color: var(--gold-light) }
+  .side-link .ico{ color: rgba(247,243,235,.45); flex: 0 0 16px; display:grid; place-items:center }
+  .side-link .count{
+    margin-left:auto; font-family:var(--mono); font-size:11px;
+    color: rgba(247,243,235,.4);
+  }
+  .side-link.active .count{ color: var(--gold-light) }
+
+  .side-foot{
+    margin-top: auto;
+    padding: 12px;
+    border-top: 1px solid rgba(247,243,235,.07);
+  }
+  .side-user{
+    display:flex; align-items:center; gap:10px;
+    padding: 6px 8px; border-radius: 6px;
+  }
+  .side-user:hover{ background: rgba(247,243,235,.05) }
+  .side-user .avatar{ width:28px; height:28px; font-size:14px }
+  .side-user .who{ display:flex; flex-direction:column; gap:1px; line-height:1.2 }
+  .side-user .who .nm{ color: var(--bg); font-size:13px; font-weight: 500 }
+  .side-user .who .rl{ color: rgba(247,243,235,.4); font-size:11px }
+
+  /* Main pane */
+  .main{
+    grid-area: main;
+    overflow: auto;
+    background: var(--bg);
+  }
+  .pane{ display:none }
+  .pane.active{ display:block }
+
+  .pane-head{
+    padding: 28px 36px 18px;
+    display:flex; justify-content:space-between; align-items:flex-end;
+    gap: 24px;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+  }
+  .pane-title{
+    font-family: var(--display); font-weight: 400;
+    font-size: 40px; line-height: 1; letter-spacing: -.012em;
+    margin: 0 0 6px;
+  }
+  .pane-title .it{ font-style: italic; color: var(--gold-deep) }
+  .pane-sub{ color: var(--ink-mute); font-size: 14px; margin: 0 }
+
+  .pane-body{ padding: 28px 36px 80px }
+
+  /* ============ DASHBOARD ============ */
+  .dash-grid{
+    display:grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+    margin-bottom: 28px;
+  }
+  .stat{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 18px 20px;
+  }
+  .stat .lbl{
+    font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--ink-mute); font-weight: 500;
+  }
+  .stat .val{
+    font-family: var(--display);
+    font-size: 44px; line-height: 1; margin-top: 10px;
+  }
+  .stat .delta{
+    margin-top: 8px; font-family: var(--mono); font-size: 12px;
+    color: var(--green);
+  }
+  .stat .delta.neg{ color: var(--terracotta) }
+  .stat.dark{ background: var(--ink); color: var(--bg); border-color: var(--ink) }
+  .stat.dark .lbl{ color: rgba(247,243,235,.55) }
+  .stat.dark .delta{ color: var(--gold-light) }
+
+  .dash-cols{
+    display:grid; grid-template-columns: 1.5fr 1fr; gap: 16px;
+  }
+  .card{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .card-head{
+    padding: 16px 20px;
+    display:flex; justify-content:space-between; align-items:center;
+    border-bottom: 1px solid var(--line-2);
+  }
+  .card-head h3{
+    margin:0; font-family: var(--display); font-weight: 400;
+    font-size: 22px; line-height: 1;
+  }
+  .card-head .link{ font-size:12.5px; color: var(--gold-deep); font-weight:500 }
+  .card-head .link:hover{ text-decoration: underline }
+
+  .activity{ list-style:none; margin:0; padding: 4px 0 }
+  .activity li{
+    display:grid; grid-template-columns: 28px 1fr auto;
+    align-items: center; gap: 12px;
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--line-2);
+  }
+  .activity li:last-child{ border-bottom: none }
+  .activity .who-av{
+    width:24px; height:24px; border-radius:50%;
+    background: var(--olive); color:#fff;
+    display:grid; place-items:center;
+    font-size:11px; font-weight:600;
+  }
+  .activity .who-av.t{ background: var(--terracotta) }
+  .activity .who-av.g{ background: var(--gold); color: var(--ink) }
+  .activity .who-av.i{ background: var(--ink); color: var(--bg) }
+  .activity .what{ font-size: 13.5px }
+  .activity .what b{ font-weight: 600 }
+  .activity .what .obj{ color: var(--ink); border-bottom:1px dotted var(--line-strong) }
+  .activity .when{ font-family: var(--mono); font-size: 11.5px; color: var(--ink-soft) }
+
+  .schedule{ padding: 0 }
+  .sched-item{
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--line-2);
+    display:grid; grid-template-columns: 60px 1fr auto; gap: 14px;
+    align-items: center;
+  }
+  .sched-item:last-child{ border-bottom:none }
+  .sched-date{
+    font-family: var(--display);
+    text-align: center;
+    line-height: 1;
+  }
+  .sched-date .d{ font-size: 26px; display:block }
+  .sched-date .m{
+    font-size: 10px; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--gold-deep); font-weight: 600; display:block; margin-top: 4px;
+  }
+  .sched-body .t{ font-size: 14px; font-weight: 500 }
+  .sched-body .s{ font-size: 12px; color: var(--ink-mute); margin-top: 2px }
+
+  /* Pills */
+  .pill{
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 9px; border-radius: 999px;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: .04em;
+    background: var(--line-2); color: var(--ink-2);
+  }
+  .pill::before{
+    content:""; width:6px; height:6px; border-radius:50%;
+    background: var(--ink-soft);
+  }
+  .pill.pub{ background: rgba(93,138,90,.12); color: #3a6d3a }
+  .pill.pub::before{ background: var(--green) }
+  .pill.draft{ background: rgba(201,139,60,.14); color: #875520 }
+  .pill.draft::before{ background: var(--amber) }
+  .pill.sched{ background: rgba(43,80,160,.10); color: #2b50a0 }
+  .pill.sched::before{ background: #2b50a0 }
+  .pill.archived{ background: var(--line-2); color: var(--ink-mute) }
+
+  /* ============ LIST / TABLE ============ */
+  .list-toolbar{
+    display:flex; justify-content: space-between; align-items: center; gap: 12px;
+    margin-bottom: 14px;
+  }
+  .filter-tabs{ display:flex; gap: 4px; align-items: center }
+  .filter-tab{
+    padding: 6px 12px; border-radius: 6px;
+    font-size: 13px; color: var(--ink-mute); font-weight: 500;
+  }
+  .filter-tab:hover{ background: var(--panel-2) }
+  .filter-tab.active{ background: var(--ink); color: var(--bg) }
+  .filter-tab .n{
+    font-family: var(--mono); font-size: 10.5px;
+    margin-left: 6px; opacity: .7;
+  }
+
+  .tbl{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .tbl-head, .tbl-row{
+    display:grid;
+    grid-template-columns: 56px 2.4fr 1fr 1fr 110px 90px 28px;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 20px;
+  }
+  .tbl-head{
+    background: var(--panel-2);
+    border-bottom: 1px solid var(--line);
+    font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--ink-mute); font-weight: 600;
+  }
+  .tbl-row{
+    border-bottom: 1px solid var(--line-2);
+    cursor: pointer;
+    transition: background .12s;
+  }
+  .tbl-row:last-child{ border-bottom: none }
+  .tbl-row:hover{ background: var(--panel-2) }
+
+  .tbl-thumb{
+    width: 44px; height: 44px; border-radius: 5px;
+    background: var(--bg-3);
+    background-size: cover; background-position: center;
+  }
+  .tbl-title{
+    font-family: var(--display); font-size: 19px; line-height: 1.1;
+  }
+  .tbl-title .it{ font-style: italic; color: var(--gold-deep) }
+  .tbl-cat{
+    font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--ink-mute); font-weight: 600; margin-top: 3px;
+  }
+  .tbl-cell{ font-size: 13px; color: var(--ink-2) }
+  .tbl-cell.muted{ color: var(--ink-mute) }
+  .tbl-cell.mono{ font-family: var(--mono); font-size: 12px; color: var(--ink-mute) }
+  .tbl-more{
+    color: var(--ink-soft); font-size: 18px;
+    line-height: 0; padding: 4px;
+    border-radius: 4px;
+  }
+  .tbl-more:hover{ background: var(--line-2); color: var(--ink) }
+
+  /* ============ EDITOR ============ */
+  .editor-grid{
+    display:grid; grid-template-columns: 1fr 320px; gap: 24px;
+    align-items: start;
+  }
+  .editor-main{ display: flex; flex-direction: column; gap: 16px }
+  .editor-side{ display: flex; flex-direction: column; gap: 16px; position: sticky; top: 24px }
+
+  .field{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 18px 20px;
+  }
+  .field-label{
+    font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--ink-mute); font-weight: 600; display: flex;
+    align-items: center; justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .field-label .hint{ text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--ink-soft); font-size: 11.5px }
+
+  .input, .textarea{
+    width: 100%; display: block;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 9px 12px;
+    background: var(--panel-2);
+    outline: none;
+    transition: border-color .15s, background .15s;
+  }
+  .input:focus, .textarea:focus{ border-color: var(--gold); background: #fff }
+  .textarea{ resize: vertical; min-height: 80px; line-height: 1.55 }
+
+  .input-display{
+    font-family: var(--display); font-size: 30px; line-height: 1.1;
+    padding: 10px 12px;
+  }
+  .input-display .it{ font-style: italic; color: var(--gold-deep) }
+
+  /* Hero image with inline overlay */
+  .hero-field{
+    padding: 0; overflow: hidden; position: relative;
+    border: 1px solid var(--line); border-radius: 8px;
+    background: #1a1612;
+  }
+  .hero-field img{
+    width: 100%; height: 240px; object-fit: cover;
+    display: block;
+  }
+  .hero-overlay{
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(22,20,18,0) 30%, rgba(22,20,18,.7) 100%);
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 14px 16px;
+    pointer-events: none;
+  }
+  .hero-overlay .top-row{
+    display:flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+    pointer-events: auto;
+  }
+  .hero-overlay .btn{ background: rgba(247,243,235,.92); color: var(--ink); border: none }
+  .hero-overlay .btn:hover{ background: #fff }
+  .hero-overlay .meta{
+    color: rgba(247,243,235,.8);
+    font-family: var(--mono); font-size: 11px;
+  }
+
+  /* Meta-rows repeater */
+  .meta-row{
+    display: grid; grid-template-columns: 120px 1fr 24px;
+    gap: 10px; align-items: start;
+    padding: 10px 0;
+    border-top: 1px solid var(--line-2);
+  }
+  .meta-row:first-of-type{ border-top: none; padding-top: 4px }
+  .meta-row .lbl-input{
+    font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--ink-2); font-weight: 600;
+    padding: 8px 10px;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+  }
+  .meta-row .val-stack{ display: flex; flex-direction: column; gap: 4px }
+  .meta-row .val-stack .small-input{
+    font-size: 12px; color: var(--ink-mute);
+    padding: 6px 10px;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+  }
+  .meta-row .x{
+    color: var(--ink-soft); padding: 6px; border-radius:4px;
+    align-self: center;
+  }
+  .meta-row .x:hover{ background: var(--line-2); color: var(--terracotta) }
+
+  .add-row{
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 12px;
+    font-size: 12.5px; color: var(--gold-deep); font-weight: 500;
+    padding: 6px 10px; border-radius: 5px;
+    border: 1px dashed var(--line-strong);
+  }
+  .add-row:hover{ background: var(--panel-2) }
+
+  /* CTA pair */
+  .cta-row{
+    display: grid; grid-template-columns: 130px 1fr 1.2fr 24px;
+    gap: 8px; align-items: center; padding: 8px 0;
+    border-top: 1px solid var(--line-2);
+  }
+  .cta-row:first-of-type{ border-top: none; padding-top: 0 }
+  .cta-row select, .cta-row input{
+    padding: 7px 10px; border: 1px solid var(--line);
+    border-radius: 5px; background: var(--panel-2);
+    font-size: 12.5px;
+  }
+
+  /* Side panel cards */
+  .side-card{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+  .side-card h4{
+    margin: 0 0 10px;
+    font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--ink-mute); font-weight: 600;
+  }
+  .kv{ display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; font-size: 13px }
+  .kv + .kv{ border-top: 1px solid var(--line-2) }
+  .kv .k{ color: var(--ink-mute) }
+  .kv .v{ color: var(--ink); font-weight: 500 }
+  .kv .v.mono{ font-family: var(--mono); font-size: 12px; font-weight: 400 }
+
+  .toggle{
+    width: 32px; height: 18px; border-radius: 999px;
+    background: var(--line-strong); position: relative;
+    transition: background .2s;
+  }
+  .toggle::after{
+    content:""; position: absolute;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: #fff; top: 2px; left: 2px;
+    transition: left .2s, background .2s;
+  }
+  .toggle.on{ background: var(--green) }
+  .toggle.on::after{ left: 16px }
+
+  /* Diff / preview slug box */
+  .url-box{
+    font-family: var(--mono); font-size: 12px;
+    padding: 8px 10px; background: var(--panel-2);
+    border: 1px solid var(--line); border-radius: 5px;
+    color: var(--ink-2);
+  }
+  .url-box .host{ color: var(--ink-mute) }
+  .url-box .slug{ color: var(--ink) }
+
+  /* Save bar */
+  .save-bar{
+    position: sticky; top: 0;
+    background: var(--bg);
+    z-index: 20;
+    padding: 14px 36px;
+    margin: -28px -36px 24px;
+    border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px;
+  }
+  .save-meta{ display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--ink-mute) }
+  .save-meta .who-av{
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--olive); color: #fff;
+    display:grid; place-items:center;
+    font-size:10px; font-weight:600;
+  }
+  .save-actions{ display: flex; gap: 8px; align-items: center }
+  .dot-unsaved{ width: 8px; height: 8px; border-radius: 50%; background: var(--amber); margin-right: 4px }
+
+  /* Back link */
+  .back-link{
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12.5px; color: var(--ink-mute); font-weight: 500;
+    margin-bottom: 10px;
+  }
+  .back-link:hover{ color: var(--ink) }
+
+  /* Events list */
+  .events-list{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .ev-row{
+    display: grid;
+    grid-template-columns: 56px 60px 1fr 110px 90px 28px;
+    gap: 16px; padding: 14px 20px;
+    align-items: center;
+    border-bottom: 1px solid var(--line-2);
+    cursor: pointer;
+  }
+  .ev-row:hover{ background: var(--panel-2) }
+  .ev-row:last-child{ border-bottom: none }
+  .ev-date{
+    text-align: center; line-height: 1;
+  }
+  .ev-date .d{ font-family: var(--display); font-size: 26px; display: block }
+  .ev-date .m{ font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-deep); margin-top: 4px; display: block; font-weight: 600 }
+  .ev-cat{
+    display: inline-flex; padding: 4px 9px; border-radius: 999px;
+    font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase;
+    font-weight: 600;
+    background: var(--ink); color: var(--bg);
+  }
+  .ev-cat.fam{ background: var(--terracotta); color: #fff }
+  .ev-cat.com{ background: var(--olive); color: #fff }
+  .ev-cat.you{ background: var(--gold); color: var(--ink) }
+  .ev-cat.pry{ background: var(--ink-2); color: var(--bg) }
+  .ev-title{ font-family: var(--display); font-size: 20px; line-height: 1.15 }
+  .ev-sub{ font-size: 12.5px; color: var(--ink-mute); margin-top: 2px }
+  .ev-day{ font-family: var(--mono); font-size: 12px; color: var(--ink-mute) }
+
+  /* Placeholder pane */
+  .placeholder{
+    background: var(--panel);
+    border: 1px dashed var(--line-strong);
+    border-radius: 8px;
+    padding: 60px 40px;
+    text-align: center;
+    color: var(--ink-mute);
+  }
+  .placeholder h3{ font-family: var(--display); font-size: 32px; color: var(--ink); margin: 0 0 8px }
+  .placeholder p{ margin: 0 auto; max-width: 460px; line-height: 1.6 }
+
+  /* Settings */
+  .settings-grid{
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  }
+  .setting-row{
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 0;
+    border-top: 1px solid var(--line-2);
+  }
+  .setting-row:first-child{ border-top: none }
+  .setting-row .t{ font-size: 13.5px; font-weight: 500 }
+  .setting-row .s{ font-size: 12px; color: var(--ink-mute); margin-top: 2px }
+
+  /* Misc */
+  .swatch-row{ display: flex; gap: 8px; align-items: center }
+  .swatch{
+    width: 22px; height: 22px; border-radius: 50%;
+    border: 2px solid var(--panel);
+    box-shadow: 0 0 0 1px var(--line-strong);
+    cursor: pointer;
+  }
+  .swatch.active{ box-shadow: 0 0 0 2px var(--ink) }
+
+  .legend{
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; color: var(--ink-mute);
+  }
+  .legend .dot{ width: 8px; height: 8px; border-radius: 50%; background: var(--gold) }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ============== SIDEBAR ============== -->
+  <aside class="side">
+    <div class="side-brand">
+      <span class="mark">L</span>
+      <span class="name">
+        <span class="a">Liberty</span>
+        <span class="b">CMS · ADMIN</span>
+      </span>
+      <button class="switch" title="Switch site">⇆</button>
+    </div>
+
+    <div class="side-section">Content</div>
+    <nav class="side-nav">
+      <button class="side-link" data-pane="dashboard">
+        <span class="ico">◇</span> Dashboard
+      </button>
+      <button class="side-link active" data-pane="ministries">
+        <span class="ico">✦</span> Ministries
+        <span class="count">8</span>
+      </button>
+      <button class="side-link" data-pane="events">
+        <span class="ico">▤</span> Events
+        <span class="count">12</span>
+      </button>
+      <button class="side-link" data-pane="services">
+        <span class="ico">◐</span> Services
+        <span class="count">2</span>
+      </button>
+      <button class="side-link" data-pane="sermons">
+        <span class="ico">▶</span> Sermons
+        <span class="count">147</span>
+      </button>
+      <button class="side-link" data-pane="pages">
+        <span class="ico">▢</span> Pages
+        <span class="count">6</span>
+      </button>
+    </nav>
+
+    <div class="side-section">People &amp; media</div>
+    <nav class="side-nav">
+      <button class="side-link" data-pane="people">
+        <span class="ico">☉</span> People
+        <span class="count">34</span>
+      </button>
+      <button class="side-link" data-pane="media">
+        <span class="ico">▦</span> Media library
+      </button>
+      <button class="side-link" data-pane="forms">
+        <span class="ico">⌖</span> Forms &amp; requests
+        <span class="count">9</span>
+      </button>
+    </nav>
+
+    <div class="side-section">System</div>
+    <nav class="side-nav">
+      <button class="side-link" data-pane="settings">
+        <span class="ico">⚙</span> Settings
+      </button>
+      <button class="side-link" data-pane="settings">
+        <span class="ico">⟲</span> Versions
+      </button>
+    </nav>
+
+    <div class="side-foot">
+      <div class="side-user">
+        <div class="avatar" style="background:var(--olive)">D</div>
+        <div class="who">
+          <div class="nm">Daniel Okafor</div>
+          <div class="rl">Lead pastor · Owner</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============== TOP ============== -->
+  <header class="top">
+    <div class="crumbs" id="crumbs">
+      <span>Liberty Family Church</span>
+      <span class="sep">/</span>
+      <span class="current">Ministries</span>
+    </div>
+    <div class="top-actions">
+      <div class="top-search">
+        <span class="icon">⌕</span>
+        <input type="text" placeholder="Jump to anything — sermons, events, people…" />
+        <span class="kbd">⌘K</span>
+      </div>
+      <button class="btn btn-ghost">
+        <span>↗</span> View site
+      </button>
+      <div class="avatar">D</div>
+    </div>
+  </header>
+
+  <!-- ============== MAIN ============== -->
+  <main class="main">
+
+    <!-- ====== DASHBOARD ====== -->
+    <section class="pane" data-pane="dashboard">
+      <div class="pane-head">
+        <div>
+          <h1 class="pane-title">Good <span class="it">morning</span>, Daniel.</h1>
+          <p class="pane-sub">Saturday, 23 May · You have 9 things waiting in the queue.</p>
+        </div>
+        <div style="display:flex; gap:8px">
+          <button class="btn btn-ghost">Schedule a post</button>
+          <button class="btn btn-ink">+ New content</button>
+        </div>
+      </div>
+      <div class="pane-body">
+        <div class="dash-grid">
+          <div class="stat dark">
+            <div class="lbl">Published</div>
+            <div class="val">214</div>
+            <div class="delta">+6 this week</div>
+          </div>
+          <div class="stat">
+            <div class="lbl">Drafts</div>
+            <div class="val">12</div>
+            <div class="delta neg">3 awaiting review</div>
+          </div>
+          <div class="stat">
+            <div class="lbl">Sunday RSVPs</div>
+            <div class="val">187</div>
+            <div class="delta">+24 since Monday</div>
+          </div>
+          <div class="stat">
+            <div class="lbl">Prayer requests</div>
+            <div class="val">31</div>
+            <div class="delta">9 new today</div>
+          </div>
+        </div>
+
+        <div class="dash-cols">
+          <div class="card">
+            <div class="card-head">
+              <h3>Recent activity</h3>
+              <a class="link" href="#">See all →</a>
+            </div>
+            <ul class="activity">
+              <li>
+                <div class="who-av t">SP</div>
+                <div class="what"><b>Sarah Park</b> edited <span class="obj">Friday Prayer</span> — changed venue to <i>Zoom</i></div>
+                <div class="when">2m ago</div>
+              </li>
+              <li>
+                <div class="who-av">RM</div>
+                <div class="what"><b>Ruth Mensah</b> scheduled <span class="obj">Youth Friday — Pizza & Worship</span></div>
+                <div class="when">28m ago</div>
+              </li>
+              <li>
+                <div class="who-av g">JT</div>
+                <div class="what"><b>Joel Tan</b> uploaded a new sermon — <span class="obj">When you walk through the fire</span></div>
+                <div class="when">2h ago</div>
+              </li>
+              <li>
+                <div class="who-av i">D</div>
+                <div class="what"><b>You</b> approved <span class="obj">Liberty Cares — Foodbank Drive</span></div>
+                <div class="when">Yesterday</div>
+              </li>
+              <li>
+                <div class="who-av t">SP</div>
+                <div class="what"><b>Sarah Park</b> added 4 photos to <span class="obj">Family Picnic in Hyde Park</span></div>
+                <div class="when">Yesterday</div>
+              </li>
+              <li>
+                <div class="who-av">RM</div>
+                <div class="what"><b>Ruth Mensah</b> published <span class="obj">Honest conversation.</span> page</div>
+                <div class="when">2 days ago</div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Up next</h3>
+              <span class="legend"><span class="dot"></span> Live on site</span>
+            </div>
+            <div class="schedule">
+              <div class="sched-item">
+                <div class="sched-date"><span class="d">24</span><span class="m">May</span></div>
+                <div class="sched-body">
+                  <div class="t">Sunday service · 11:00</div>
+                  <div class="s">Baptism Sunday · 187 RSVPs</div>
+                </div>
+                <span class="pill pub">Live</span>
+              </div>
+              <div class="sched-item">
+                <div class="sched-date"><span class="d">28</span><span class="m">May</span></div>
+                <div class="sched-body">
+                  <div class="t">Weekly prayer gathering</div>
+                  <div class="s">Wed 19:30 · Zoom</div>
+                </div>
+                <span class="pill sched">Scheduled</span>
+              </div>
+              <div class="sched-item">
+                <div class="sched-date"><span class="d">02</span><span class="m">Jun</span></div>
+                <div class="sched-body">
+                  <div class="t">Foodbank Drive begins</div>
+                  <div class="s">All week · Liberty Lane</div>
+                </div>
+                <span class="pill sched">Scheduled</span>
+              </div>
+              <div class="sched-item">
+                <div class="sched-date"><span class="d">12</span><span class="m">Jul</span></div>
+                <div class="sched-body">
+                  <div class="t">Family Picnic in Hyde Park</div>
+                  <div class="s">Sat 12:30 · Awaiting weather note</div>
+                </div>
+                <span class="pill draft">Draft</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== MINISTRIES LIST ====== -->
+    <section class="pane active" data-pane="ministries">
+      <div class="pane-head">
+        <div>
+          <h1 class="pane-title">Ministries</h1>
+          <p class="pane-sub">Eight ministries are live on the public site. Each one renders its own modal on the home page.</p>
+        </div>
+        <div style="display:flex; gap:8px">
+          <button class="btn btn-ghost">Import from doc</button>
+          <button class="btn btn-ink">+ New ministry</button>
+        </div>
+      </div>
+      <div class="pane-body">
+        <div class="list-toolbar">
+          <div class="filter-tabs">
+            <button class="filter-tab active">All <span class="n">8</span></button>
+            <button class="filter-tab">Published <span class="n">7</span></button>
+            <button class="filter-tab">Drafts <span class="n">1</span></button>
+            <button class="filter-tab">Archived <span class="n">0</span></button>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center">
+            <button class="btn btn-ghost btn-sm">Sort: Order on page ▾</button>
+            <button class="btn btn-ghost btn-sm">⊞ View</button>
+          </div>
+        </div>
+
+        <div class="tbl">
+          <div class="tbl-head">
+            <div></div>
+            <div>Ministry</div>
+            <div>For</div>
+            <div>Updated by</div>
+            <div>Status</div>
+            <div>Updated</div>
+            <div></div>
+          </div>
+
+          <div class="tbl-row" data-edit="kids">
+            <div class="tbl-thumb" style="background-image:url('https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=400&auto=format&fit=crop&q=80')"></div>
+            <div>
+              <div class="tbl-title">Liberty <span class="it">Kids.</span></div>
+              <div class="tbl-cat">Children · 0–11</div>
+            </div>
+            <div class="tbl-cell">Ages 0–11</div>
+            <div class="tbl-cell muted">Sarah Park</div>
+            <div><span class="pill pub">Published</span></div>
+            <div class="tbl-cell mono">2d ago</div>
+            <div class="tbl-more">⋯</div>
+          </div>
+
+          <div class="tbl-row" data-edit="youth">
+            <div class="tbl-thumb" style="background-image:url('https://images.unsplash.com/photo-1529390079861-591de354faf5?w=400&auto=format&fit=crop&q=80')"></div>
+            <div>
+              <div class="tbl-title">Young <span class="it">leaders.</span></div>
+              <div class="tbl-cat">Youth · 11–18</div>
+            </div>
+            <div class="tbl-cell">Teenagers</div>
+            <div class="tbl-cell muted">Ruth Mensah</div>
+            <div><span class="pill pub">Published</span></div>
+            <div class="tbl-cell mono">15m ago</div>
+            <div class="tbl-more">⋯</div>
+          </div>
+
+          <div class="tbl-row" data-edit="prayer">
+            <div class="tbl-thumb" style="background-image:url('https://images.unsplash.com/photo-1518609878373-06d740f60d8b?w=400&auto=format&fit=crop&q=80')"></div>
+            <div>
+              <div class="tbl-title">Friday <span class="it">Prayer on Zoom.</span></div>
+              <div class="tbl-cat">Prayer</div>
+            </div>
+            <div class="tbl-cell">Everyone</div>
+            <div class="tbl-cell muted">Sarah Park</div>
+            <div><span class="pill pub">Published</span></div>
+            <div class="tbl-cell mono">2m ago</div>
+            <div class="tbl-more">⋯</div>
+          </div>
+
+          <div class="tbl-row" data-edit="sundays">
+            <div class="tbl-thumb" style="background-image:url('https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=400&auto=format&fit=crop&q=80')"></div>
+            <div>
+              <div class="tbl-title">Worship <span class="it">together.</span></div>
+              <div class="tbl-cat">Sundays · Worship</div>
+            </div>
+            <div class="tbl-cell">Everyone</div>
+            <div class="tbl-cell muted">Daniel Okafor</div>
+            <div><span class="pill pub">Published</span></div>
+            <div class="tbl-cell mono">1w ago</div>
+            <div class="tbl-more">⋯</div>
+          </div>
+
+          <div class="tbl-row" data-edit="groups">
+            <div class="tbl-thumb" style="background-image:url('https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?w=400&auto=format&fit=crop&q=80')"></div>
+            <div>
+              <div class="tbl-title">Church in <span class="it">the park.</span></div>
+              <div class="tbl-cat">Community Groups</div>
+            </div>
+            <div class="tbl-cell">8–14 people</div>
+            <div class="tbl-cell muted">Joel Tan</div>
+            <div><span class="pill pub">Published</span></div>
+            <div class="tbl-cell mono">3d ago</div>
+            <div class="tbl-more">⋯</div>
+          </div>
+
+          <div class="tbl-row" data-edit="discipleship">
+            <div class="tbl-thumb" style="background-image:url('https://images.unsplash.com/photo-1573497019418-b400bb3ab074?w=400&auto=format&fit=crop&q=80')"></div>
+            <div>
+              <div class="tbl-title">Honest <span class="it">conversation.</span></div>
+              <div class="tbl-cat">Men &amp; Women</div>
+            </div>
+            <div class="tbl-cell">Adults</div>
+            <div class="tbl-cell muted">Ruth Mensah</div>
+            <div><span class="pill pub">Published</span></div>
+            <div class="tbl-cell mono">2d ago</div>
+            <div class="tbl-more">⋯</div>
+          </div>
+
+          <div class="tbl-row" data-edit="cares">
+            <div class="tbl-thumb" style="background-image:url('https://images.unsplash.com/photo-1593113616828-6f22bca04804?w=400&auto=format&fit=crop&q=80')"></div>
+            <div>
+              <div class="tbl-title">Liberty <span class="it">Cares.</span></div>
+              <div class="tbl-cat">Outreach</div>
+            </div>
+            <div class="tbl-cell">The city</div>
+            <div class="tbl-cell muted">Daniel Okafor</div>
+            <div><span class="pill pub">Published</span></div>
+            <div class="tbl-cell mono">5d ago</div>
+            <div class="tbl-more">⋯</div>
+          </div>
+
+          <div class="tbl-row" data-edit="alpha">
+            <div class="tbl-thumb" style="background: linear-gradient(135deg, #d8c6a3, #92a07f)"></div>
+            <div>
+              <div class="tbl-title">Asking the <span class="it">big questions.</span></div>
+              <div class="tbl-cat">Alpha · New</div>
+            </div>
+            <div class="tbl-cell">Seekers</div>
+            <div class="tbl-cell muted">Daniel Okafor</div>
+            <div><span class="pill draft">Draft</span></div>
+            <div class="tbl-cell mono">today</div>
+            <div class="tbl-more">⋯</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== MINISTRY EDITOR ====== -->
+    <section class="pane" data-pane="editor">
+      <div class="pane-body" style="padding-top: 18px;">
+        <div class="save-bar">
+          <div>
+            <button class="back-link" data-pane-jump="ministries">← All ministries</button>
+            <div class="save-meta">
+              <span class="dot-unsaved"></span>
+              <span>Unsaved changes ·</span>
+              <span class="who-av">SP</span>
+              <span>Sarah Park is also viewing</span>
+            </div>
+          </div>
+          <div class="save-actions">
+            <button class="btn btn-ghost">View history</button>
+            <button class="btn btn-ghost">Preview ↗</button>
+            <button class="btn btn-ghost">Save draft</button>
+            <button class="btn btn-ink">Publish changes</button>
+          </div>
+        </div>
+
+        <div class="editor-grid">
+          <div class="editor-main">
+
+            <!-- Hero image -->
+            <div class="hero-field">
+              <img id="ed-img" src="https://images.unsplash.com/photo-1518609878373-06d740f60d8b?w=1600&auto=format&fit=crop&q=85" alt="" />
+              <div class="hero-overlay">
+                <div class="top-row">
+                  <span class="meta">photo · 1800×1200 · unsplash</span>
+                  <button class="btn btn-sm">Replace image</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Category + title -->
+            <div class="field">
+              <div class="field-label">Category eyebrow <span class="hint">Shown above the headline</span></div>
+              <input class="input" id="ed-cat" value="Prayer" />
+            </div>
+
+            <div class="field">
+              <div class="field-label">
+                Headline
+                <span class="hint">Wrap a phrase in <span style="font-family:var(--mono); color:var(--gold-deep)">«italic»</span> for serif emphasis</span>
+              </div>
+              <div class="input input-display" contenteditable="true" id="ed-title">Friday <span class="it">Prayer on Zoom.</span></div>
+            </div>
+
+            <!-- Lede -->
+            <div class="field">
+              <div class="field-label">Lede <span class="hint">1–2 sentence summary · 280 chars</span></div>
+              <textarea class="textarea" rows="3" id="ed-lede">The engine room of everything we do. A weekly gathering for worship, intercession, and listening — for the church, the city, and the world.</textarea>
+            </div>
+
+            <!-- Description paragraphs -->
+            <div class="field">
+              <div class="field-label">Body copy <span class="hint">Each paragraph renders separately</span></div>
+              <textarea class="textarea" rows="3" style="margin-bottom: 10px;">Open to absolutely everyone — newcomers, doubters, the bone-tired. The format is simple: sung worship, a Scripture read, then small groups to pray as the Spirit leads.</textarea>
+              <textarea class="textarea" rows="3">If you've never prayed out loud and don't want to start tonight, that's fine. Sit, listen, be carried.</textarea>
+              <button class="add-row">+ Add paragraph</button>
+            </div>
+
+            <!-- Meta rows -->
+            <div class="field">
+              <div class="field-label">Detail rows <span class="hint">Label · value · footnote</span></div>
+
+              <div class="meta-row">
+                <input class="lbl-input" value="WHEN" />
+                <div class="val-stack">
+                  <input class="input" value="Fridays · 7:30 pm" />
+                  <input class="small-input" value="~90 minutes" />
+                </div>
+                <button class="x">✕</button>
+              </div>
+
+              <div class="meta-row">
+                <input class="lbl-input" value="WHERE" />
+                <div class="val-stack">
+                  <input class="input" value="Zoom" />
+                  <input class="small-input" placeholder="(no footnote)" />
+                </div>
+                <button class="x">✕</button>
+              </div>
+
+              <div class="meta-row">
+                <input class="lbl-input" value="PRAYER REQUESTS" />
+                <div class="val-stack">
+                  <input class="input" value="Always confidential" />
+                  <input class="small-input" value="Submit anonymously online or in person" />
+                </div>
+                <button class="x">✕</button>
+              </div>
+
+              <button class="add-row">+ Add row</button>
+            </div>
+
+            <!-- CTAs -->
+            <div class="field">
+              <div class="field-label">Call-to-action buttons <span class="hint">Max 2 · primary then ghost</span></div>
+
+              <div class="cta-row">
+                <select>
+                  <option>Solid (ink)</option>
+                  <option>Solid (gold)</option>
+                  <option>Outlined</option>
+                </select>
+                <input value="Submit a prayer request" />
+                <input value="/contact" />
+                <button class="x">✕</button>
+              </div>
+
+              <div class="cta-row">
+                <select>
+                  <option>Outlined</option>
+                  <option>Solid (ink)</option>
+                  <option>Solid (gold)</option>
+                </select>
+                <input value="Join the session" />
+                <input value="action: open visit modal" />
+                <button class="x">✕</button>
+              </div>
+
+              <button class="add-row">+ Add CTA</button>
+            </div>
+
+          </div>
+
+          <!-- Editor sidebar -->
+          <aside class="editor-side">
+
+            <div class="side-card">
+              <h4>Publishing</h4>
+              <div class="kv">
+                <span class="k">Status</span>
+                <span class="v"><span class="pill pub">Published</span></span>
+              </div>
+              <div class="kv">
+                <span class="k">Visibility</span>
+                <span class="v">Public site</span>
+              </div>
+              <div class="kv">
+                <span class="k">Show on home</span>
+                <span class="v"><div class="toggle on"></div></span>
+              </div>
+              <div class="kv">
+                <span class="k">Show in nav</span>
+                <span class="v"><div class="toggle"></div></span>
+              </div>
+              <div class="kv">
+                <span class="k">Position on home</span>
+                <span class="v mono">Card 04 of 06</span>
+              </div>
+            </div>
+
+            <div class="side-card">
+              <h4>URL</h4>
+              <div class="url-box">
+                <span class="host">libertyfamily.church/</span><span class="slug">ministries/friday-prayer</span>
+              </div>
+              <div class="kv" style="padding-top:10px">
+                <span class="k">Modal anchor</span>
+                <span class="v mono">#prayer</span>
+              </div>
+            </div>
+
+            <div class="side-card">
+              <h4>SEO</h4>
+              <div style="font-size:12px; color:var(--ink-mute); line-height:1.5">
+                <div style="color:#2b50a0; font-size:13.5px; line-height:1.3; margin-bottom:3px;">Friday Prayer on Zoom · Liberty Family Church</div>
+                <div style="color: var(--green); font-size:11.5px; margin-bottom:6px;">libertyfamily.church › ministries › prayer</div>
+                <div>The engine room of everything we do — weekly prayer for the church, the city, and the world.</div>
+              </div>
+              <button class="btn btn-ghost btn-sm" style="margin-top:12px">Edit metadata</button>
+            </div>
+
+            <div class="side-card">
+              <h4>History</h4>
+              <div class="kv">
+                <span class="k">Created</span>
+                <span class="v mono">14 Mar 2024</span>
+              </div>
+              <div class="kv">
+                <span class="k">Last published</span>
+                <span class="v mono">2m ago</span>
+              </div>
+              <div class="kv">
+                <span class="k">Revisions</span>
+                <span class="v mono">23</span>
+              </div>
+              <button class="btn btn-ghost btn-sm" style="margin-top:10px; width:100%">View version history →</button>
+            </div>
+
+            <div class="side-card">
+              <h4>Owner</h4>
+              <div style="display:flex; gap:10px; align-items:center;">
+                <div class="avatar" style="background:var(--terracotta); width:34px; height:34px; font-size:17px;">S</div>
+                <div>
+                  <div style="font-size:13.5px; font-weight:500;">Sarah Park</div>
+                  <div style="font-size:12px; color:var(--ink-mute);">Prayer ministry lead</div>
+                </div>
+              </div>
+            </div>
+
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== EVENTS LIST ====== -->
+    <section class="pane" data-pane="events">
+      <div class="pane-head">
+        <div>
+          <h1 class="pane-title">Events</h1>
+          <p class="pane-sub">12 events scheduled · the next four show on the home page.</p>
+        </div>
+        <div style="display:flex; gap:8px">
+          <button class="btn btn-ghost">Import .ics</button>
+          <button class="btn btn-ink">+ New event</button>
+        </div>
+      </div>
+      <div class="pane-body">
+        <div class="list-toolbar">
+          <div class="filter-tabs">
+            <button class="filter-tab active">Upcoming <span class="n">12</span></button>
+            <button class="filter-tab">Past <span class="n">86</span></button>
+            <button class="filter-tab">Recurring <span class="n">4</span></button>
+            <button class="filter-tab">Drafts <span class="n">2</span></button>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center">
+            <button class="btn btn-ghost btn-sm">Filter: All categories ▾</button>
+            <button class="btn btn-ghost btn-sm">Sort: Date ▾</button>
+          </div>
+        </div>
+
+        <div class="events-list">
+          <div class="ev-row">
+            <div class="ev-date"><span class="d">12</span><span class="m">Jul</span></div>
+            <div><span class="ev-cat fam">Family</span></div>
+            <div>
+              <div class="ev-title">Family Picnic in Hyde Park</div>
+              <div class="ev-sub">Bring a blanket. We'll bring the sandwiches.</div>
+            </div>
+            <div class="ev-day">Sat · 12:30</div>
+            <div><span class="pill pub">Live</span></div>
+            <div class="tbl-more">⋯</div>
+          </div>
+          <div class="ev-row">
+            <div class="ev-date"><span class="d">17</span><span class="m">Aug</span></div>
+            <div><span class="ev-cat">Sunday</span></div>
+            <div>
+              <div class="ev-title">Sunday service · Baptism</div>
+              <div class="ev-sub">Eight new stories of grace. Come celebrate with us.</div>
+            </div>
+            <div class="ev-day">Sun · 10:00 &amp; 18:00</div>
+            <div><span class="pill pub">Live</span></div>
+            <div class="tbl-more">⋯</div>
+          </div>
+          <div class="ev-row">
+            <div class="ev-date"><span class="d">23</span><span class="m">May</span></div>
+            <div><span class="ev-cat you">Youth</span></div>
+            <div>
+              <div class="ev-title">Youth Friday — Pizza &amp; Worship</div>
+              <div class="ev-sub">Ages 11–18. New friends welcome.</div>
+            </div>
+            <div class="ev-day">Fri · 19:00</div>
+            <div><span class="pill sched">Scheduled</span></div>
+            <div class="tbl-more">⋯</div>
+          </div>
+          <div class="ev-row">
+            <div class="ev-date"><span class="d">28</span><span class="m">May</span></div>
+            <div><span class="ev-cat pry">Prayer</span></div>
+            <div>
+              <div class="ev-title">Weekly prayer gathering</div>
+              <div class="ev-sub">An hour of worship and intercession on Zoom.</div>
+            </div>
+            <div class="ev-day">Wed · 19:30</div>
+            <div><span class="pill pub">Live</span></div>
+            <div class="tbl-more">⋯</div>
+          </div>
+          <div class="ev-row">
+            <div class="ev-date"><span class="d">02</span><span class="m">Jun</span></div>
+            <div><span class="ev-cat com">Community</span></div>
+            <div>
+              <div class="ev-title">Liberty Cares — Foodbank Drive</div>
+              <div class="ev-sub">Helping our neighbours through the cost-of-living squeeze.</div>
+            </div>
+            <div class="ev-day">Mon · all week</div>
+            <div><span class="pill pub">Live</span></div>
+            <div class="tbl-more">⋯</div>
+          </div>
+          <div class="ev-row">
+            <div class="ev-date"><span class="d">14</span><span class="m">Jun</span></div>
+            <div><span class="ev-cat fam">Family</span></div>
+            <div>
+              <div class="ev-title">Father's Day Pancake Breakfast</div>
+              <div class="ev-sub">Dads eat first. Kids supervise the syrup.</div>
+            </div>
+            <div class="ev-day">Sun · 09:30</div>
+            <div><span class="pill draft">Draft</span></div>
+            <div class="tbl-more">⋯</div>
+          </div>
+          <div class="ev-row">
+            <div class="ev-date"><span class="d">28</span><span class="m">Jun</span></div>
+            <div><span class="ev-cat">Sunday</span></div>
+            <div>
+              <div class="ev-title">Worship Night — "Hymns reimagined"</div>
+              <div class="ev-sub">90 minutes of old songs sung new.</div>
+            </div>
+            <div class="ev-day">Sat · 19:00</div>
+            <div><span class="pill sched">Scheduled</span></div>
+            <div class="tbl-more">⋯</div>
+          </div>
+          <div class="ev-row">
+            <div class="ev-date"><span class="d">05</span><span class="m">Jul</span></div>
+            <div><span class="ev-cat com">Community</span></div>
+            <div>
+              <div class="ev-title">Newcomers' Lunch</div>
+              <div class="ev-sub">For anyone who's been around fewer than 3 months.</div>
+            </div>
+            <div class="ev-day">Sun · 13:00</div>
+            <div><span class="pill sched">Scheduled</span></div>
+            <div class="tbl-more">⋯</div>
+          </div>
+          <div class="ev-row">
+            <div class="ev-date"><span class="d">18</span><span class="m">Aug</span></div>
+            <div><span class="ev-cat you">Youth</span></div>
+            <div>
+              <div class="ev-title">Summer Camp — Devon</div>
+              <div class="ev-sub">Six days. One bus. Ages 11–18.</div>
+            </div>
+            <div class="ev-day">Mon–Sat</div>
+            <div><span class="pill pub">Live</span></div>
+            <div class="tbl-more">⋯</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== SERVICES ====== -->
+    <section class="pane" data-pane="services">
+      <div class="pane-head">
+        <div>
+          <h1 class="pane-title">Service times</h1>
+          <p class="pane-sub">Powers the top strip, hero, and Plan-Your-Visit panel.</p>
+        </div>
+        <button class="btn btn-ink">+ New service slot</button>
+      </div>
+      <div class="pane-body">
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+
+          <div class="field">
+            <div class="field-label">Sunday Morning <span class="hint">Recurring weekly</span></div>
+            <div class="kv"><span class="k">Time</span><span class="v">10:00 — 11:15</span></div>
+            <div class="kv"><span class="k">Doors</span><span class="v">09:30</span></div>
+            <div class="kv"><span class="k">Venue</span><span class="v">14 Liberty Lane · Main Hall</span></div>
+            <div class="kv"><span class="k">Children</span><span class="v">Liberty Kids · all ages</span></div>
+            <div class="kv"><span class="k">Live stream</span><span class="v"><div class="toggle on"></div></span></div>
+            <div style="margin-top: 14px; display:flex; gap:8px"><button class="btn btn-ghost btn-sm">Edit</button><button class="btn btn-ghost btn-sm">Pause for one week</button></div>
+          </div>
+
+          <div class="field">
+            <div class="field-label">Sunday Evening <span class="hint">Recurring weekly</span></div>
+            <div class="kv"><span class="k">Time</span><span class="v">18:00 — 19:30</span></div>
+            <div class="kv"><span class="k">Doors</span><span class="v">17:30</span></div>
+            <div class="kv"><span class="k">Venue</span><span class="v">14 Liberty Lane · Main Hall</span></div>
+            <div class="kv"><span class="k">Children</span><span class="v">Crèche only</span></div>
+            <div class="kv"><span class="k">Live stream</span><span class="v"><div class="toggle"></div></span></div>
+            <div style="margin-top: 14px; display:flex; gap:8px"><button class="btn btn-ghost btn-sm">Edit</button><button class="btn btn-ghost btn-sm">Pause for one week</button></div>
+          </div>
+
+          <div class="field" style="grid-column: 1 / -1;">
+            <div class="field-label">Top strip <span class="hint">Shown above the navigation</span></div>
+            <div class="kv">
+              <span class="k">Status</span>
+              <span class="v"><div class="toggle on"></div></span>
+            </div>
+            <div style="margin-top: 12px;">
+              <div class="field-label" style="margin-bottom:6px">Message</div>
+              <input class="input" value="This Sunday · 10:00 & 18:00 · Baptism Sunday — 187 RSVPs so far" />
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== SERMONS ====== -->
+    <section class="pane" data-pane="sermons">
+      <div class="pane-head">
+        <div>
+          <h1 class="pane-title">Sermons</h1>
+          <p class="pane-sub">147 sermons archived · the latest one fills the home-page feature.</p>
+        </div>
+        <button class="btn btn-ink">+ Upload sermon</button>
+      </div>
+      <div class="pane-body">
+        <div class="placeholder">
+          <h3>The full archive lives here.</h3>
+          <p>Audio, video, transcripts, speaker notes, and series — managed in one place. Drag &amp; drop to upload, or paste a Vimeo / YouTube URL and we'll pull the metadata.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== PAGES ====== -->
+    <section class="pane" data-pane="pages">
+      <div class="pane-head">
+        <div>
+          <h1 class="pane-title">Pages</h1>
+          <p class="pane-sub">Standalone pages outside the home flow.</p>
+        </div>
+        <button class="btn btn-ink">+ New page</button>
+      </div>
+      <div class="pane-body">
+        <div class="tbl">
+          <div class="tbl-head" style="grid-template-columns: 1fr 1fr 110px 90px 28px;">
+            <div>Page</div>
+            <div>URL</div>
+            <div>Status</div>
+            <div>Updated</div>
+            <div></div>
+          </div>
+          <div class="tbl-row" style="grid-template-columns: 1fr 1fr 110px 90px 28px;">
+            <div><div class="tbl-title" style="font-size:17px">Home</div></div>
+            <div class="tbl-cell mono">libertyfamily.church/</div>
+            <div><span class="pill pub">Published</span></div>
+            <div class="tbl-cell mono">today</div>
+            <div class="tbl-more">⋯</div>
+          </div>
+          <div class="tbl-row" style="grid-template-columns: 1fr 1fr 110px 90px 28px;">
+            <div><div class="tbl-title" style="font-size:17px">About</div></div>
+            <div class="tbl-cell mono">/about</div>
+            <div><span class="pill pub">Published</span></div>
+            <div class="tbl-cell mono">1mo ago</div>
+            <div class="tbl-more">⋯</div>
+          </div>
+          <div class="tbl-row" style="grid-template-columns: 1fr 1fr 110px 90px 28px;">
+            <div><div class="tbl-title" style="font-size:17px">Plan your visit</div></div>
+            <div class="tbl-cell mono">/visit</div>
+            <div><span class="pill pub">Published</span></div>
+            <div class="tbl-cell mono">2w ago</div>
+            <div class="tbl-more">⋯</div>
+          </div>
+          <div class="tbl-row" style="grid-template-columns: 1fr 1fr 110px 90px 28px;">
+            <div><div class="tbl-title" style="font-size:17px">Giving</div></div>
+            <div class="tbl-cell mono">/give</div>
+            <div><span class="pill pub">Published</span></div>
+            <div class="tbl-cell mono">3w ago</div>
+            <div class="tbl-more">⋯</div>
+          </div>
+          <div class="tbl-row" style="grid-template-columns: 1fr 1fr 110px 90px 28px;">
+            <div><div class="tbl-title" style="font-size:17px">Safeguarding policy</div></div>
+            <div class="tbl-cell mono">/safeguarding</div>
+            <div><span class="pill pub">Published</span></div>
+            <div class="tbl-cell mono">6mo ago</div>
+            <div class="tbl-more">⋯</div>
+          </div>
+          <div class="tbl-row" style="grid-template-columns: 1fr 1fr 110px 90px 28px;">
+            <div><div class="tbl-title" style="font-size:17px">Easter 2026 landing</div></div>
+            <div class="tbl-cell mono">/easter</div>
+            <div><span class="pill draft">Draft</span></div>
+            <div class="tbl-cell mono">today</div>
+            <div class="tbl-more">⋯</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== PEOPLE ====== -->
+    <section class="pane" data-pane="people">
+      <div class="pane-head">
+        <div>
+          <h1 class="pane-title">People</h1>
+          <p class="pane-sub">Staff, leaders, and contributors with access to the CMS.</p>
+        </div>
+        <button class="btn btn-ink">+ Invite teammate</button>
+      </div>
+      <div class="pane-body">
+        <div class="placeholder">
+          <h3>34 people, 5 roles.</h3>
+          <p>Owner · Editor · Contributor · Reviewer · Read-only. Each ministry, sermon series, and event can have a different owner — perfect for a multi-team church.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== MEDIA ====== -->
+    <section class="pane" data-pane="media">
+      <div class="pane-head">
+        <div>
+          <h1 class="pane-title">Media library</h1>
+          <p class="pane-sub">Photos, video, audio, and PDFs.</p>
+        </div>
+        <button class="btn btn-ink">+ Upload</button>
+      </div>
+      <div class="pane-body">
+        <div class="placeholder">
+          <h3>Drag a file anywhere on this page.</h3>
+          <p>We'll auto-tag, generate alt text, and store five sizes. Search by date, photographer, or who is in the photo.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== FORMS ====== -->
+    <section class="pane" data-pane="forms">
+      <div class="pane-head">
+        <div>
+          <h1 class="pane-title">Forms &amp; requests</h1>
+          <p class="pane-sub">Prayer requests, RSVPs, contact form, volunteer sign-ups.</p>
+        </div>
+        <button class="btn btn-ink">+ New form</button>
+      </div>
+      <div class="pane-body">
+        <div class="placeholder">
+          <h3>9 forms · 47 new submissions.</h3>
+          <p>Prayer requests stay encrypted at rest. Confidential submissions only unlock for the leaders you grant access to.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== SETTINGS ====== -->
+    <section class="pane" data-pane="settings">
+      <div class="pane-head">
+        <div>
+          <h1 class="pane-title">Settings</h1>
+          <p class="pane-sub">Site basics, theming, and integrations.</p>
+        </div>
+      </div>
+      <div class="pane-body">
+        <div class="settings-grid">
+
+          <div class="field">
+            <div class="field-label">Site identity</div>
+            <div class="setting-row">
+              <div><div class="t">Site name</div><div class="s">Shown in nav and SEO</div></div>
+              <span class="pill">Liberty Family Church</span>
+            </div>
+            <div class="setting-row">
+              <div><div class="t">Tagline</div><div class="s">Used in meta description</div></div>
+              <span class="pill">Knowing God. Living Purpose.</span>
+            </div>
+            <div class="setting-row">
+              <div><div class="t">Domain</div><div class="s">Primary</div></div>
+              <span class="pill">libertyfamily.church</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label">Theme</div>
+            <div class="setting-row">
+              <div><div class="t">Accent colour</div><div class="s">Used for buttons and rules</div></div>
+              <div class="swatch-row">
+                <div class="swatch active" style="background:#C8A24D"></div>
+                <div class="swatch" style="background:#C97B63"></div>
+                <div class="swatch" style="background:#78866B"></div>
+                <div class="swatch" style="background:#2b50a0"></div>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div><div class="t">Display font</div><div class="s">Headlines and quotes</div></div>
+              <span class="pill" style="font-family:var(--display); font-size:14px; padding: 4px 12px;">Instrument Serif</span>
+            </div>
+            <div class="setting-row">
+              <div><div class="t">Top strip</div><div class="s">Sunday service announcement</div></div>
+              <div class="toggle on"></div>
+            </div>
+            <div class="setting-row">
+              <div><div class="t">Wednesday card</div><div class="s">Mid-week service section</div></div>
+              <div class="toggle"></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label">Integrations</div>
+            <div class="setting-row">
+              <div><div class="t">Stripe · Giving</div><div class="s">Live · last payout 19 May</div></div>
+              <span class="pill pub">Connected</span>
+            </div>
+            <div class="setting-row">
+              <div><div class="t">ChurchSuite · Members</div><div class="s">Two-way sync</div></div>
+              <span class="pill pub">Connected</span>
+            </div>
+            <div class="setting-row">
+              <div><div class="t">Mailchimp · Newsletter</div><div class="s">3,418 subscribers</div></div>
+              <span class="pill pub">Connected</span>
+            </div>
+            <div class="setting-row">
+              <div><div class="t">Vimeo · Sermons</div><div class="s">Auto-import latest upload</div></div>
+              <span class="pill draft">Reconnect</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label">Permissions</div>
+            <div class="setting-row">
+              <div><div class="t">Two-factor auth</div><div class="s">Required for editors and above</div></div>
+              <div class="toggle on"></div>
+            </div>
+            <div class="setting-row">
+              <div><div class="t">Prayer requests · access</div><div class="s">Only owners and prayer leads</div></div>
+              <span class="pill">3 people</span>
+            </div>
+            <div class="setting-row">
+              <div><div class="t">Auto-publish on schedule</div><div class="s">Drafts go live at scheduled time</div></div>
+              <div class="toggle on"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  /* Sample data — drives both list and editor */
+  const MINISTRIES = {
+    sundays: {
+      cat: 'Sundays · Worship',
+      title: ['Worship ', "<span class='it'>together.</span>"],
+      img: 'https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=1600&auto=format&fit=crop&q=85',
+      lede: "Every Sunday at 11:00 — a full service with sung worship, teaching from the Bible, and space to respond. About 75 minutes. Children leave for their own programme part-way through.",
+      meta: [['WHEN','Every Sunday · 11:00 am','~75 minutes · doors 10:30'],
+             ['WHERE','14 Liberty Lane','Step-free entrance · car park behind the building'],
+             ['FOR','Everyone','First-timers especially welcome. Dress how you like.']],
+      ctas: [['Solid (ink)','Plan your visit →','action: open visit modal'],
+             ['Outlined','Listen to a recent sermon','/sermons']],
+      slug: 'ministries/sundays', anchor: '#sundays', position: 'Card 01 of 06',
+      owner: 'Daniel Okafor', ownerRole: 'Lead pastor',
+    },
+    kids: {
+      cat: 'Children · 0–11',
+      title: ['Liberty ', "<span class='it'>Kids.</span>"],
+      img: 'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=1600&auto=format&fit=crop&q=85',
+      lede: "A safe, joyful programme that runs alongside the Sunday service. Three age groups, trained leaders, and teaching built on the same passage the grown-ups are hearing.",
+      meta: [['AGES','0–2 · 3–5 · 6–11','Three rooms, age-appropriate teaching'],
+             ['WHEN','Every Sunday · 11:15 am','Children join the service for the first 15 min'],
+             ['SAFEGUARDING','Fully DBS-checked team','Sign-in/out, parent buzzer, allergy register']],
+      ctas: [['Solid (gold)','Plan a family visit →','action: open visit modal'],
+             ['Outlined','Children & Family page','/family']],
+      slug: 'ministries/kids', anchor: '#kids', position: 'Card 02 of 06',
+      owner: 'Sarah Park', ownerRole: 'Children\'s ministry lead',
+    },
+    youth: {
+      cat: 'Youth · 11–18',
+      title: ['Young ', "<span class='it'>leaders.</span>"],
+      img: 'https://images.unsplash.com/photo-1529390079861-591de354faf5?w=1600&auto=format&fit=crop&q=85',
+      lede: "Friday night youth — games, food, a short talk, real conversation. Mentors who learn your name and stick around past your teenage years.",
+      meta: [['WHEN','Fridays · 7:00–9:30 pm','Term time · plus three weekends away a year'],
+             ['WHERE','Liberty Lane · the Hangar','Side entrance, lit blue on Fridays'],
+             ['COST','Free','Summer camp subsidised — talk to us if it\'s tight']],
+      ctas: [['Solid (ink)','Talk to the youth team','/contact'],
+             ['Outlined','Parents — read our safeguarding policy','/safeguarding']],
+      slug: 'ministries/youth', anchor: '#youth', position: 'Card 03 of 06',
+      owner: 'Ruth Mensah', ownerRole: 'Youth pastor',
+    },
+    prayer: {
+      cat: 'Prayer',
+      title: ['Friday ', "<span class='it'>Prayer on Zoom.</span>"],
+      img: 'https://images.unsplash.com/photo-1518609878373-06d740f60d8b?w=1600&auto=format&fit=crop&q=85',
+      lede: "The engine room of everything we do. A weekly gathering for worship, intercession, and listening — for the church, the city, and the world.",
+      meta: [['WHEN','Fridays · 7:30 pm','~90 minutes'],
+             ['WHERE','Zoom',''],
+             ['PRAYER REQUESTS','Always confidential','Submit anonymously online or in person']],
+      ctas: [['Solid (ink)','Submit a prayer request','/contact'],
+             ['Outlined','Join the session','action: open visit modal']],
+      slug: 'ministries/friday-prayer', anchor: '#prayer', position: 'Card 04 of 06',
+      owner: 'Sarah Park', ownerRole: 'Prayer ministry lead',
+    },
+    groups: {
+      cat: 'Community Groups',
+      title: ['Church in ', "<span class='it'>the park.</span>"],
+      img: 'https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?w=1600&auto=format&fit=crop&q=85',
+      lede: "Small groups of 8–14 people that meet midweek in homes, cafés, and parks across the city. Where real friendships form and faith is lived out in everyday life.",
+      meta: [['WHERE','All across the city','15+ groups · homes, parks, cafés'],
+             ['WHEN','Weekly · midweek','Most meet Tuesday or Wednesday evening'],
+             ['SIZE','8–14 people','Small enough to know everyone']],
+      ctas: [['Solid (ink)','Find a group near you','/contact'],
+             ['Outlined','How groups work','/about']],
+      slug: 'ministries/groups', anchor: '#groups', position: 'Card 05 of 06',
+      owner: 'Joel Tan', ownerRole: 'Community pastor',
+    },
+    discipleship: {
+      cat: 'Men & Women',
+      title: ['Honest ', "<span class='it'>conversation.</span>"],
+      img: 'https://images.unsplash.com/photo-1573497019418-b400bb3ab074?w=1600&auto=format&fit=crop&q=85',
+      lede: "A six-week discipleship class for anyone wanting to take faith deeper. No experts, no scripted answers — just an honest room where everyone talks.",
+      meta: [['WHEN','Saturdays · 10:00–11:30 am','Coffee from 9:30 · six-week terms'],
+             ['WHERE','Liberty Lane · upstairs lounge','Childcare available — book ahead'],
+             ['COST','Free','£8 book at first session, optional']],
+      ctas: [['Solid (ink)','Sign up for the next term','/contact'],
+             ['Outlined','Listen to a past series','/sermons']],
+      slug: 'ministries/discipleship', anchor: '#discipleship', position: 'Card 06 of 06',
+      owner: 'Ruth Mensah', ownerRole: 'Discipleship lead',
+    },
+    cares: {
+      cat: 'Outreach',
+      title: ['Liberty ', "<span class='it'>Cares.</span>"],
+      img: 'https://images.unsplash.com/photo-1593113616828-6f22bca04804?w=1600&auto=format&fit=crop&q=85',
+      lede: "The practical, in-the-streets side of our church family. Foodbank, debt advice, free ESOL classes, friendship for people who are lonely. Loving the city we live in.",
+      meta: [['FOODBANK','Tue & Thu · 10–14:00','Side entrance, Liberty Lane · referral or walk-in'],
+             ['DEBT ADVICE','By appointment','Free, confidential, faith-neutral · CAP-accredited'],
+             ['ESOL','Wed · 19:00','Free English classes, all levels · crèche provided']],
+      ctas: [['Solid (gold)','Volunteer with Liberty Cares','/contact'],
+             ['Outlined','Get help','/contact']],
+      slug: 'ministries/liberty-cares', anchor: '#cares', position: 'Card 07 of 07',
+      owner: 'Daniel Okafor', ownerRole: 'Lead pastor',
+    },
+    alpha: {
+      cat: 'Alpha · New',
+      title: ['Asking the ', "<span class='it'>big questions.</span>"],
+      img: 'https://images.unsplash.com/photo-1543269865-cbf427effbad?w=1600&auto=format&fit=crop&q=85',
+      lede: "Eleven Tuesday evenings. A free meal, an honest film, an open conversation. Bring your hardest questions — there isn't one we won't sit with.",
+      meta: [['WHEN','Tuesdays · 7:00–9:00 pm','11 weeks · starts Sept 9'],
+             ['WHERE','Liberty Lane · café space','Free meal · come straight from work'],
+             ['COST','Free','Including the weekend away']],
+      ctas: [['Solid (ink)','Save my seat','/alpha'],
+             ['Outlined','What\'s Alpha?','/about']],
+      slug: 'ministries/alpha', anchor: '#alpha', position: 'Not on home yet',
+      owner: 'Daniel Okafor', ownerRole: 'Lead pastor',
+    },
+  };
+
+  /* Pane switching */
+  const panes = document.querySelectorAll('.pane');
+  const sideLinks = document.querySelectorAll('.side-link');
+  const crumbs = document.getElementById('crumbs');
+
+  const PANE_LABELS = {
+    dashboard: 'Dashboard',
+    ministries: 'Ministries',
+    editor: 'Edit ministry',
+    events: 'Events',
+    services: 'Service times',
+    sermons: 'Sermons',
+    pages: 'Pages',
+    people: 'People',
+    media: 'Media library',
+    forms: 'Forms & requests',
+    settings: 'Settings',
+  };
+
+  function showPane(name, opts = {}){
+    panes.forEach(p => p.classList.toggle('active', p.dataset.pane === name));
+    sideLinks.forEach(l => {
+      // editor is rooted under ministries
+      const match = (l.dataset.pane === name) || (name === 'editor' && l.dataset.pane === 'ministries');
+      l.classList.toggle('active', match);
+    });
+    const label = name === 'editor' ? (opts.title || 'Edit ministry') : PANE_LABELS[name];
+    if (name === 'editor') {
+      crumbs.innerHTML = `<span>Liberty Family Church</span><span class="sep">/</span><span>Ministries</span><span class="sep">/</span><span class="current">${label}</span>`;
+    } else {
+      crumbs.innerHTML = `<span>Liberty Family Church</span><span class="sep">/</span><span class="current">${PANE_LABELS[name]}</span>`;
+    }
+    document.querySelector('.main').scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  sideLinks.forEach(l => l.addEventListener('click', () => showPane(l.dataset.pane)));
+
+  /* Back-to-list link */
+  document.querySelectorAll('[data-pane-jump]').forEach(b => {
+    b.addEventListener('click', () => showPane(b.dataset.paneJump));
+  });
+
+  /* Open editor from any row in ministries table */
+  document.querySelectorAll('.tbl-row[data-edit]').forEach(row => {
+    row.addEventListener('click', () => {
+      const id = row.dataset.edit;
+      const m = MINISTRIES[id];
+      if (!m) return;
+      // Hydrate the editor
+      document.getElementById('ed-img').src = m.img;
+      document.getElementById('ed-cat').value = m.cat;
+      document.getElementById('ed-title').innerHTML = m.title.join('');
+      document.getElementById('ed-lede').value = m.lede;
+
+      const titleText = m.title.join('').replace(/<[^>]+>/g, '');
+      showPane('editor', { title: titleText });
+    });
+  });
+
+  /* Toggle switches */
+  document.querySelectorAll('.toggle').forEach(t => {
+    t.addEventListener('click', () => t.classList.toggle('on'));
+  });
+
+  /* Filter tabs (visual only) */
+  document.querySelectorAll('.filter-tab').forEach(t => {
+    t.addEventListener('click', (e) => {
+      const group = e.target.closest('.filter-tabs');
+      group.querySelectorAll('.filter-tab').forEach(s => s.classList.remove('active'));
+      e.target.classList.add('active');
+    });
+  });
+
+  /* Swatch picker */
+  document.querySelectorAll('.swatch').forEach(s => {
+    s.addEventListener('click', (e) => {
+      e.target.closest('.swatch-row').querySelectorAll('.swatch').forEach(x => x.classList.remove('active'));
+      e.target.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>

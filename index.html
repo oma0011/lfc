@@ -1,0 +1,2516 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Liberty Family Church — Knowing God. Living Purpose.</title>
+<meta name="description" content="Liberty Family Church — a discipleship-driven, family-centred church in Nuneaton. Sundays 10:00 & 18:00." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg: #F7F3EB;
+    --bg-2: #EFE6D2;
+    --bg-3: #E5DABF;
+    --ink: #161412;
+    --ink-2: #2a2622;
+    --ink-mute: #6b6358;
+    --gold: #C8A24D;
+    --gold-deep: #A4823A;
+    --gold-light: #E5C97D;
+    --olive: #78866B;
+    --terracotta: #C97B63;
+    --beige: #D8C6A3;
+    --line: rgba(22,20,18,.14);
+    --line-2: rgba(22,20,18,.07);
+    --display: 'Instrument Serif', 'Times New Roman', serif;
+    --body: 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:var(--body);font-weight:400;line-height:1.5;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer}
+  ::selection{background:var(--gold);color:#161412}
+
+  /* ── TYPE SCALE ── */
+  .display { font-family: var(--display); font-weight:400; letter-spacing:-.012em; line-height:1; }
+  .it { font-style: italic; }
+  .gold { color: var(--gold-deep); }
+  .gold-light { color: var(--gold-light); }
+  .small-caps {
+    font-family: var(--body); font-size: 11px; font-weight: 500;
+    letter-spacing: .24em; text-transform: uppercase;
+  }
+  .num-mono { font-family: var(--mono); font-feature-settings: "tnum"; }
+  .lede { font-size: 19px; line-height: 1.65; color: var(--ink-mute); font-weight: 400; }
+
+  /* ── GRID ── */
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 0 56px; }
+  .wrap-tight { max-width: 1180px; margin: 0 auto; padding: 0 56px; }
+
+  /* ── BUTTONS ── */
+  .btn {
+    display:inline-flex; align-items:center; gap:10px;
+    padding: 14px 24px; border-radius: 999px;
+    border: 1px solid transparent;
+    font-family: var(--body); font-size: 14px; font-weight: 500;
+    letter-spacing: .005em;
+    cursor: pointer;
+    transition: transform .18s ease, background .2s ease, color .2s ease, border-color .2s ease;
+    text-decoration: none; white-space: nowrap;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-ink { background: var(--ink); color: var(--bg); }
+  .btn-ink:hover { background: #000; }
+  .btn-gold { background: var(--gold); color: var(--ink); }
+  .btn-gold:hover { background: var(--gold-light); }
+  .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+  .btn-ghost:hover { background: rgba(22,20,18,.05); }
+  .btn-ghost-light { background: transparent; color: var(--bg); border-color: rgba(247,243,235,.3); }
+  .btn-ghost-light:hover { background: rgba(247,243,235,.08); border-color: rgba(247,243,235,.6); }
+  .btn .arr { transition: transform .2s ease; }
+  .btn:hover .arr { transform: translateX(3px); }
+
+  /* ── PLACEHOLDER IMAGE ── */
+  .img {
+    background:
+      repeating-linear-gradient(135deg,
+        rgba(22,20,18,.06) 0 1px, transparent 1px 16px),
+      linear-gradient(165deg, var(--beige), #E2D0A8);
+    color: var(--ink-2);
+    font-family: var(--mono); font-size: 11px;
+    display:flex; align-items:flex-end; padding: 16px;
+    position: relative; overflow: hidden;
+  }
+  .img::before {
+    content:""; position:absolute; inset:10px;
+    border:1px dashed rgba(22,20,18,.2);
+    pointer-events:none;
+  }
+  .img-label { position: relative; z-index: 1; opacity: .7; }
+  .img-olive { background:
+    repeating-linear-gradient(135deg, rgba(22,20,18,.08) 0 1px, transparent 1px 16px),
+    linear-gradient(165deg, #92A07F, #5d6b51); color:#F7F3EB; }
+  .img-terracotta { background:
+    repeating-linear-gradient(135deg, rgba(255,255,255,.1) 0 1px, transparent 1px 16px),
+    linear-gradient(165deg, #D2876D, #A85B43); color:#F7F3EB; }
+  .img-gold { background:
+    repeating-linear-gradient(135deg, rgba(22,20,18,.08) 0 1px, transparent 1px 16px),
+    linear-gradient(165deg, #DDB661, #A4823A); color:#161412; }
+  .img-ink { background:
+    repeating-linear-gradient(135deg, rgba(255,255,255,.06) 0 1px, transparent 1px 16px),
+    linear-gradient(165deg, #2a2622, #0e0c0a); color:#F7F3EB; }
+  .img-ink::before { border-color: rgba(247,243,235,.18); }
+  .img-olive::before, .img-terracotta::before { border-color: rgba(247,243,235,.22); }
+
+  /* stock-photo variant — fills the placeholder with a real image */
+  .img.stock { padding: 0; background: #1a1612; }
+  .img.stock::before { display: none; }
+  .img.stock > img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; display: block;
+  }
+  .img.stock > .img-label { display: none; }
+
+  /* ── GOLD RULE ── */
+  .rule {
+    height: 1px; background: var(--gold);
+    position: relative;
+  }
+  .rule::before {
+    content:""; position: absolute; left: 0; top: -2.5px;
+    width: 6px; height: 6px; border-radius: 50%; background: var(--gold);
+  }
+  .rule::after {
+    content:""; position: absolute; right: 0; top: -2.5px;
+    width: 6px; height: 6px; border-radius: 50%; background: var(--gold);
+  }
+  .rule-soft { height: 1px; background: var(--line); }
+
+  /* ── NAV ── */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(22,20,18,.92);
+    color: var(--bg);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border-bottom: 1px solid rgba(247,243,235,.08);
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    padding: 14px 56px; max-width: 1320px; margin: 0 auto;
+  }
+  .logo { display: inline-flex; align-items: center; gap: 12px; }
+  .logo-mark {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--gold); color: var(--ink);
+    display: grid; place-items: center;
+    font-family: var(--display); font-style: italic; font-size: 22px;
+    padding-bottom: 2px;
+  }
+  .logo-name { display: flex; flex-direction: column; gap: 2px; line-height: 1; }
+  .logo-name .a { font-family: var(--display); font-size: 19px; white-space: nowrap; }
+  .logo-name .b {
+    font-size: 9.5px; letter-spacing: .24em; text-transform: uppercase;
+    color: rgba(247,243,235,.55); font-weight: 500;
+  }
+  .nav-links { display: flex; gap: 4px; align-items: center; }
+  .nav-links a {
+    padding: 8px 14px; border-radius: 999px;
+    font-size: 13.5px; font-weight: 500;
+    color: rgba(247,243,235,.7);
+    transition: color .15s ease, background .15s ease;
+  }
+  .nav-links a:hover { color: var(--bg); background: rgba(247,243,235,.06); }
+  .nav-links a.active { color: var(--bg); background: rgba(247,243,235,.1); }
+  .nav-cta { display: flex; gap: 12px; align-items: center; }
+  .nav-cta .give { font-size: 13.5px; color: rgba(247,243,235,.7); font-weight: 500; }
+  .nav-cta .give:hover { color: var(--bg); }
+
+  /* Service strip across the very top */
+  .service-strip {
+    background: var(--ink);
+    color: rgba(247,243,235,.7);
+    font-size: 12px;
+    letter-spacing: .04em;
+    padding: 9px 56px;
+    display: flex; justify-content: space-between; align-items: center; gap: 24px;
+    border-bottom: 1px solid rgba(247,243,235,.06);
+  }
+  .service-strip > div { white-space: nowrap; }
+  .service-strip .gold-dot {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--gold);
+    display: inline-block; margin-right: 10px; vertical-align: middle;
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+  .service-strip-links { display: flex; gap: 24px; }
+  .service-strip a:hover { color: var(--bg); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    background: var(--ink);
+    color: var(--bg);
+    overflow: hidden;
+  }
+  .hero-img {
+    position: absolute; inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=2400&auto=format&fit=crop&q=80');
+    background-size: cover;
+    background-position: center;
+  }
+  .hero-vignette {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(180deg, rgba(22,20,18,.4) 0%, rgba(22,20,18,.7) 100%),
+      linear-gradient(90deg, rgba(22,20,18,.7) 0%, transparent 50%);
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 1320px; margin: 0 auto;
+    padding: 80px 56px 60px;
+    min-height: 720px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+
+  .hero-meta {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 32px;
+    color: rgba(247,243,235,.65);
+  }
+  .hero-meta-item { display: flex; flex-direction: column; gap: 4px; max-width: 260px; }
+  .hero-meta-item .l { font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); font-weight: 600; line-height: 1.4; white-space: nowrap; }
+  .hero-meta-item .v { font-family: var(--display); font-size: 18px; color: rgba(247,243,235,.92); line-height: 1.35; }
+
+  .hero-headline {
+    margin: 80px 0 40px;
+    max-width: 1100px;
+  }
+  .hero-headline h1 {
+    font-family: var(--display); font-weight: 400;
+    font-size: clamp(64px, 9.5vw, 168px);
+    line-height: .92; letter-spacing: -.025em;
+    margin: 0;
+    color: var(--bg);
+  }
+  .hero-headline h1 .it { color: var(--gold-light); }
+
+  .hero-bottom {
+    display: grid; grid-template-columns: 1.6fr 1fr; gap: 64px;
+    align-items: end; padding-top: 32px;
+    border-top: 1px solid rgba(247,243,235,.16);
+  }
+  .hero-tagline {
+    font-size: 18px; line-height: 1.55;
+    color: rgba(247,243,235,.78);
+    max-width: 520px; margin: 0;
+  }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+
+  /* Vertical "index" numbers on the left edge of sections */
+  .section-index {
+    position: absolute; left: 56px; top: 60px;
+    font-family: var(--mono); font-size: 11px;
+    color: var(--ink-mute); letter-spacing: .12em;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .section-index .num { color: var(--gold-deep); font-weight: 500; }
+
+  /* ── SECTION HEADER ── */
+  .sec-head {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    gap: 64px; margin-bottom: 56px; flex-wrap: wrap;
+  }
+  .sec-eyebrow {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-family: var(--body); font-size: 11px; font-weight: 600;
+    letter-spacing: .26em; text-transform: uppercase;
+    color: var(--gold-deep);
+    margin-bottom: 22px;
+  }
+  .sec-eyebrow::before {
+    content: ""; width: 24px; height: 1px; background: var(--gold);
+  }
+  .sec-title {
+    font-family: var(--display); font-weight: 400;
+    font-size: clamp(40px, 5vw, 80px);
+    line-height: 1; letter-spacing: -.018em;
+    margin: 0; max-width: 880px;
+  }
+  .sec-title .it { color: var(--gold-deep); }
+
+  /* ── WELCOME / WHY ── */
+  .welcome {
+    padding: 140px 0 130px;
+    position: relative;
+  }
+  .welcome-grid {
+    display: grid; grid-template-columns: 1fr 1.4fr; gap: 96px;
+    align-items: start;
+  }
+  .welcome-body p { margin: 0 0 22px; }
+  .welcome-body p:first-child { font-size: 21px; line-height: 1.55; color: var(--ink-2); }
+  .welcome-body p:not(:first-child) { color: var(--ink-mute); font-size: 16.5px; line-height: 1.7; max-width: 620px; }
+  .welcome-pull {
+    margin-top: 48px;
+    padding: 28px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+  }
+  .welcome-pull .item .n {
+    font-family: var(--display); font-size: 56px; font-weight: 400;
+    color: var(--gold-deep); letter-spacing: -.02em; line-height: 1;
+  }
+  .welcome-pull .item .l {
+    font-size: 12px; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--ink-mute); font-weight: 600; margin-top: 10px;
+  }
+
+  /* ── VALUES / PRINCIPLES (numbered editorial) ── */
+  .principles {
+    padding: 140px 0;
+    background: var(--bg-2);
+    position: relative;
+  }
+  .principle-row {
+    display: grid; grid-template-columns: 100px 280px 1fr;
+    gap: 48px; padding: 38px 0;
+    border-top: 1px solid var(--line);
+    align-items: baseline;
+  }
+  .principle-row:last-child { border-bottom: 1px solid var(--line); }
+  .principle-row:hover .principle-name { color: var(--gold-deep); }
+  .principle-num {
+    font-family: var(--mono); font-size: 12px; color: var(--ink-mute);
+    letter-spacing: .08em; padding-top: 8px;
+  }
+  .principle-name {
+    font-family: var(--display); font-size: 38px; font-weight: 400;
+    line-height: 1.05; letter-spacing: -.01em;
+    transition: color .2s ease;
+  }
+  .principle-name .it { color: var(--gold-deep); }
+  .principle-desc {
+    font-size: 16px; line-height: 1.6; color: var(--ink-2);
+    max-width: 540px; margin: 0;
+  }
+
+  /* ── SERMON FEATURE ── */
+  .sermon {
+    padding: 140px 0;
+    background: var(--ink);
+    color: var(--bg);
+    position: relative; overflow: hidden;
+  }
+  .sermon::before {
+    content: ""; position: absolute; top: -200px; right: -200px;
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(200,162,77,.18), transparent);
+    pointer-events: none;
+  }
+  .sermon .sec-eyebrow { color: var(--gold); }
+  .sermon .sec-eyebrow::before { background: var(--gold); }
+  .sermon-grid {
+    display: grid; grid-template-columns: 1.3fr 1fr; gap: 80px;
+    align-items: center; position: relative;
+  }
+  .sermon-vid {
+    position: relative; aspect-ratio: 16/10; border-radius: 4px;
+    overflow: hidden;
+  }
+  .sermon-play {
+    position: absolute; inset: 0; margin: auto;
+    width: 96px; height: 96px; border-radius: 50%;
+    background: var(--gold); color: var(--ink); border: none;
+    display: grid; place-items: center;
+    box-shadow: 0 24px 60px -16px rgba(0,0,0,.6);
+    cursor: pointer; transition: transform .2s ease;
+  }
+  .sermon-play:hover { transform: scale(1.06); }
+  .sermon-meta { color: rgba(247,243,235,.55); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; margin-bottom: 24px; }
+  .sermon-meta .gold { color: var(--gold); }
+  .sermon-title {
+    font-family: var(--display); font-weight: 400;
+    font-size: clamp(36px, 4vw, 60px); line-height: 1.05;
+    letter-spacing: -.012em; margin: 0 0 24px; color: var(--bg);
+  }
+  .sermon-title .it { color: var(--gold-light); }
+  .sermon-blurb { font-size: 16.5px; line-height: 1.65; color: rgba(247,243,235,.7); max-width: 480px; margin: 0 0 32px; }
+
+  /* ticker of past series */
+  .ticker {
+    margin-top: 80px; padding-top: 40px;
+    border-top: 1px solid rgba(247,243,235,.16);
+    overflow: hidden;
+  }
+  .ticker-label { font-size: 11px; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 18px; }
+  .ticker-track {
+    display: flex; gap: 56px; align-items: center;
+    animation: ticker 40s linear infinite;
+    width: max-content;
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .ticker-item {
+    font-family: var(--display); font-size: 32px; color: rgba(247,243,235,.55);
+    white-space: nowrap; display: flex; align-items: center; gap: 56px;
+  }
+  .ticker-item::after {
+    content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold);
+  }
+
+  /* ── MINISTRIES / ROOMS ── */
+  .rooms {
+    padding: 140px 0 120px;
+  }
+  .rooms-grid {
+    display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px;
+  }
+  .room {
+    position: relative; overflow: hidden; border-radius: 4px;
+    cursor: pointer;
+    transition: transform .25s ease;
+  }
+  .room:hover { transform: translateY(-4px); }
+  .room .img { width: 100%; height: 100%; }
+  .room-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 30%, rgba(22,20,18,.85) 100%);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 28px;
+  }
+  .room-num {
+    position: absolute; top: 22px; left: 28px;
+    font-family: var(--mono); font-size: 11px;
+    color: rgba(247,243,235,.6);
+  }
+  .room-cat {
+    position: absolute; top: 22px; right: 28px;
+    font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-light); font-weight: 600;
+  }
+  .room-title { font-family: var(--display); font-size: 32px; color: var(--bg); margin: 0 0 6px; line-height: 1.05; }
+  .room-desc { font-size: 13.5px; color: rgba(247,243,235,.72); margin: 0; line-height: 1.55; }
+  .room-arr {
+    position: absolute; right: 24px; bottom: 24px;
+    color: var(--gold); font-size: 22px;
+  }
+
+  /* room sizes (12-col bento) */
+  .room-1 { grid-column: span 7; aspect-ratio: 16/10; }
+  .room-2 { grid-column: span 5; aspect-ratio: 1/1; }
+  .room-3 { grid-column: span 4; aspect-ratio: 4/5; }
+  .room-4 { grid-column: span 4; aspect-ratio: 4/5; }
+  .room-5 { grid-column: span 4; aspect-ratio: 4/5; }
+  .room-6 { grid-column: span 6; aspect-ratio: 3/2; }
+  .room-7 { grid-column: span 6; aspect-ratio: 3/2; }
+
+  /* ── EVENTS — calendar grid ── */
+  .events {
+    padding: 140px 0;
+    background: var(--bg-2);
+  }
+  .events-cal {
+    display: grid; grid-template-columns: 200px 1fr; gap: 64px;
+    align-items: start;
+  }
+  .events-month {
+    position: sticky; top: 80px;
+  }
+  .events-month .m {
+    font-family: var(--display); font-size: 96px;
+    line-height: .9; letter-spacing: -.02em;
+    color: var(--ink);
+  }
+  .events-month .y {
+    font-family: var(--mono); font-size: 14px;
+    color: var(--gold-deep); letter-spacing: .12em; margin-top: 8px;
+  }
+  .events-month .nav-btn {
+    display: inline-flex; gap: 8px; margin-top: 28px;
+  }
+  .events-month .nav-btn button {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid var(--line); background: transparent;
+    color: var(--ink); cursor: pointer;
+    transition: background .15s ease;
+  }
+  .events-month .nav-btn button:hover { background: var(--bg); }
+
+  .events-list { display: flex; flex-direction: column; }
+  .event {
+    display: grid; grid-template-columns: 80px 130px 1fr auto;
+    gap: 32px; align-items: center;
+    padding: 30px 0; border-top: 1px solid var(--line);
+    cursor: pointer; transition: background .15s ease;
+  }
+  .event:hover { background: rgba(22,20,18,.03); }
+  .event:hover .event-arr { transform: translateX(4px); }
+  .event:last-child { border-bottom: 1px solid var(--line); }
+  .event-date {
+    font-family: var(--display); font-size: 56px; line-height: 1;
+    color: var(--ink); letter-spacing: -.02em;
+  }
+  .event-day {
+    font-size: 11px; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--gold-deep); font-weight: 600;
+  }
+  .event-info h3 { font-family: var(--display); font-size: 26px; margin: 0 0 4px; line-height: 1.15; }
+  .event-info p { margin: 0; color: var(--ink-mute); font-size: 14px; }
+  .event-cat {
+    display: inline-block; padding: 5px 11px; border-radius: 999px;
+    font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600;
+    background: var(--bg); color: var(--ink-2);
+    margin-top: 6px;
+  }
+  .event-cat.fam { background: var(--terracotta); color: var(--bg); }
+  .event-cat.com { background: var(--olive); color: var(--bg); }
+  .event-cat.you { background: var(--gold); color: var(--ink); }
+  .event-arr { color: var(--ink-mute); font-size: 22px; transition: transform .2s ease; }
+
+  /* ── FAMILY / KIDS feature collage ── */
+  .family {
+    padding: 140px 0;
+    background: var(--ink);
+    color: var(--bg);
+    position: relative; overflow: hidden;
+  }
+  .family::before {
+    content: ""; position: absolute; bottom: -200px; left: -100px;
+    width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(201,123,99,.25), transparent);
+    pointer-events: none;
+  }
+  .family .sec-eyebrow { color: var(--gold); }
+  .family .sec-eyebrow::before { background: var(--gold); }
+  .family-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 80px; align-items: center; }
+  .family-text h2 { color: var(--bg); }
+  .family-text h2 .it { color: var(--gold-light); }
+  .family-text p { font-size: 17.5px; line-height: 1.65; color: rgba(247,243,235,.78); margin: 24px 0 32px; max-width: 480px; }
+  .family-bullets { display: flex; flex-direction: column; gap: 14px; margin: 32px 0 40px; }
+  .family-bullet { display: grid; grid-template-columns: 60px 1fr; gap: 16px; align-items: baseline; padding-bottom: 14px; border-bottom: 1px solid rgba(247,243,235,.14); }
+  .family-bullet .age { font-family: var(--display); font-size: 22px; color: var(--gold); }
+  .family-bullet .what { font-size: 15px; color: rgba(247,243,235,.85); line-height: 1.5; }
+  .family-bullet .what b { color: var(--bg); font-weight: 500; }
+
+  .family-collage {
+    position: relative; aspect-ratio: 1/1.1;
+  }
+  .family-collage .cell {
+    position: absolute; border-radius: 4px; overflow: hidden;
+  }
+  .family-collage .c1 { left:0; top:0; width:60%; aspect-ratio:4/5; }
+  .family-collage .c2 { right:0; top:6%; width:42%; aspect-ratio:1/1; }
+  .family-collage .c3 { right:8%; bottom:0; width:55%; aspect-ratio:4/3; }
+  .family-collage .c4 { left:0; bottom:8%; width:34%; aspect-ratio:1/1; }
+  .family-collage .c1 .img, .family-collage .c2 .img,
+  .family-collage .c3 .img, .family-collage .c4 .img { width:100%; height:100%; }
+  .family-collage .badge {
+    position: absolute; left: 50%; top: 50%;
+    transform: translate(-50%,-50%);
+    background: var(--gold); color: var(--ink);
+    padding: 14px 22px; border-radius: 999px;
+    font-family: var(--display); font-size: 22px; font-style: italic;
+    box-shadow: 0 16px 40px -10px rgba(0,0,0,.5);
+    z-index: 5;
+  }
+
+  /* ── STORY / TESTIMONY ── */
+  .story {
+    padding: 160px 0;
+    position: relative;
+  }
+  .story-grid { display: grid; grid-template-columns: .9fr 1.3fr; gap: 80px; align-items: center; }
+  .story-img { aspect-ratio: 4/5; border-radius: 4px; overflow: hidden; }
+  .story-img .img { width:100%; height:100%; }
+  .story-q {
+    font-family: var(--display); font-style: italic; font-size: 120px;
+    color: var(--gold); line-height: .8; margin-bottom: -20px;
+    margin-left: -8px;
+  }
+  .story-text {
+    font-family: var(--display); font-weight: 400;
+    font-size: clamp(32px, 3.4vw, 48px);
+    line-height: 1.15; letter-spacing: -.01em;
+    margin: 0 0 32px;
+  }
+  .story-text .it { color: var(--gold-deep); }
+  .story-attr {
+    display: flex; align-items: center; gap: 16px;
+    padding-top: 24px; border-top: 1px solid var(--line);
+    max-width: 380px;
+  }
+  .story-avatar {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: var(--beige); color: var(--ink);
+    display: grid; place-items: center;
+    font-family: var(--display); font-size: 22px; font-style: italic;
+  }
+  .story-attr .meta .name { font-size: 14px; font-weight: 600; }
+  .story-attr .meta .role { font-size: 13px; color: var(--ink-mute); margin-top: 2px; }
+
+  /* ── PLAN VISIT BAND ── */
+  .visit {
+    padding: 140px 0;
+    background: var(--bg-2);
+  }
+  .visit-card {
+    background: var(--gold); color: var(--ink);
+    border-radius: 8px; overflow: hidden;
+    display: grid; grid-template-columns: 1fr 1fr;
+    position: relative;
+  }
+  .visit-card .left { padding: 72px 64px; position: relative; z-index: 1; }
+  .visit-card .right { position: relative; }
+  .visit-card .right .img { width: 100%; height: 100%; }
+
+  .visit-card h2 {
+    font-family: var(--display); font-size: clamp(40px, 4.4vw, 64px);
+    line-height: .98; letter-spacing: -.018em; margin: 24px 0 22px;
+    font-weight: 400;
+  }
+  .visit-card h2 .it { font-style: italic; }
+  .visit-card p { font-size: 17px; line-height: 1.6; max-width: 460px; margin: 0 0 32px; color: rgba(22,20,18,.78); }
+  .visit-info {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    margin-top: 40px;
+    border-top: 1px solid rgba(22,20,18,.18);
+  }
+  .visit-info .row {
+    padding: 22px 0; display: flex; justify-content: space-between; align-items: baseline;
+    border-bottom: 1px solid rgba(22,20,18,.12);
+  }
+  .visit-info .row .l { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; font-weight: 600; color: rgba(22,20,18,.7); }
+  .visit-info .row .v { font-family: var(--display); font-size: 20px; }
+
+  /* ── NEWSLETTER ── */
+  .newsletter {
+    padding: 110px 0 100px;
+  }
+  .news-grid {
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 96px; align-items: center;
+  }
+  .news-form {
+    display: flex; gap: 0;
+    border: 1px solid var(--line); border-radius: 999px;
+    background: var(--bg); padding: 6px 6px 6px 22px;
+    align-items: center;
+    max-width: 480px;
+  }
+  .news-form input {
+    flex: 1; border: none; background: transparent;
+    font-family: var(--body); font-size: 15px; color: var(--ink);
+    outline: none; padding: 12px 0;
+  }
+  .news-form button {
+    background: var(--ink); color: var(--bg); border: none;
+    padding: 12px 22px; border-radius: 999px;
+    font-family: var(--body); font-size: 13.5px; font-weight: 500; cursor: pointer;
+  }
+  .news-meta { font-size: 12.5px; color: var(--ink-mute); margin-top: 14px; }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--ink); color: var(--bg);
+    padding: 110px 0 40px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr) 1fr; gap: 56px; align-items: start; }
+  .footer-brand .logo-mark { width: 44px; height: 44px; font-size: 26px; }
+  .footer-brand .logo-name .a { font-size: 22px; }
+  .footer-brand .verse {
+    font-family: var(--display); font-style: italic; font-size: 24px; line-height: 1.4;
+    margin: 28px 0 16px; max-width: 360px; color: rgba(247,243,235,.92);
+  }
+  .footer-brand .desc { font-size: 13.5px; line-height: 1.7; color: rgba(247,243,235,.55); max-width: 320px; }
+  .footer-col h4 {
+    font-size: 11px; letter-spacing: .26em; text-transform: uppercase;
+    color: var(--gold); font-weight: 600; margin: 0 0 20px;
+  }
+  .footer-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+  .footer-col a { font-size: 14px; color: rgba(247,243,235,.78); transition: color .15s ease; }
+  .footer-col a:hover { color: var(--bg); }
+  .footer-social { display: flex; gap: 10px; margin-top: 24px; }
+  .footer-social a {
+    width: 38px; height: 38px; border-radius: 50%;
+    border: 1px solid rgba(247,243,235,.2);
+    display: grid; place-items: center;
+    transition: background .15s ease, border-color .15s ease;
+  }
+  .footer-social a:hover { background: rgba(247,243,235,.08); border-color: rgba(247,243,235,.5); }
+  .footer-bottom {
+    margin-top: 80px; padding-top: 28px;
+    border-top: 1px solid rgba(247,243,235,.12);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    color: rgba(247,243,235,.5); font-size: 12.5px;
+  }
+  .footer-bottom .meta { display: flex; gap: 28px; flex-wrap: wrap; }
+
+  /* ── responsive ── */
+  @media (max-width: 1100px) {
+    .welcome-grid, .sermon-grid, .family-grid, .story-grid, .news-grid { grid-template-columns: 1fr; gap: 56px; }
+    .events-cal { grid-template-columns: 1fr; gap: 32px; }
+    .events-month { position: relative; top: 0; }
+    .visit-card { grid-template-columns: 1fr; }
+    .visit-card .right { aspect-ratio: 16/9; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 48px; }
+    .principle-row { grid-template-columns: 60px 1fr; }
+    .principle-row .principle-desc { grid-column: 2 / -1; }
+    .nav-links { display: none; }
+    .ss-addr { display: none; }
+    .service-strip-links { gap: 18px; }
+    .service-strip-links a:nth-child(2) { display: none; }
+  }
+  @media (max-width: 760px) {
+    .wrap, .wrap-tight, .nav-inner, .service-strip, .hero-content { padding-left: 24px; padding-right: 24px; }
+    .hero-bottom { grid-template-columns: 1fr; gap: 32px; }
+    .hero-actions { justify-content: flex-start; }
+    .welcome-pull { grid-template-columns: 1fr 1fr; gap: 24px; }
+    .rooms-grid > * { grid-column: span 12 !important; aspect-ratio: 4/3 !important; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .event { grid-template-columns: 60px 1fr auto; gap: 16px; }
+    .event-day { display: none; }
+    .service-strip-links { display: none; }
+    .visit-card .left { padding: 48px 32px; }
+    .principle-row { grid-template-columns: 40px 1fr; gap: 20px; }
+    .principle-name { font-size: 28px; }
+  }
+
+  /* ── PLAN A VISIT MODAL ── */
+  .visit-modal {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(22,20,18,.62);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    display: none; overflow-y: auto;
+    padding: 40px 24px;
+  }
+  .visit-modal.open { display: block; animation: vm-fade .25s ease; }
+  @keyframes vm-fade { from { opacity: 0 } to { opacity: 1 } }
+  body.vm-lock { overflow: hidden; }
+
+  .vm-card {
+    max-width: 1080px; margin: 0 auto;
+    background: var(--bg); border-radius: 14px;
+    overflow: hidden; position: relative;
+    box-shadow: 0 30px 80px -20px rgba(0,0,0,.45), 0 2px 8px rgba(0,0,0,.12);
+    animation: vm-rise .32s cubic-bezier(.2,.7,.2,1);
+  }
+  @keyframes vm-rise {
+    from { transform: translateY(24px); opacity: 0 }
+    to { transform: none; opacity: 1 }
+  }
+
+  .vm-head {
+    padding: 48px 64px 28px;
+    position: relative;
+    border-bottom: 1px solid var(--line-2);
+  }
+  .vm-head .kicker {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-family: var(--body); font-size: 11px; font-weight: 600;
+    letter-spacing: .26em; text-transform: uppercase;
+    color: var(--gold-deep);
+  }
+  .vm-head .kicker::before { content: ""; width: 24px; height: 1px; background: var(--gold); }
+  .vm-head h1 {
+    font-family: var(--display); font-weight: 400;
+    font-size: clamp(36px, 4.2vw, 60px);
+    line-height: 1.04; letter-spacing: -.014em;
+    margin: 18px 0 14px;
+  }
+  .vm-head h1 .it { font-style: italic; color: var(--gold-deep); }
+  .vm-head .lede { font-size: 16.5px; line-height: 1.6; color: var(--ink-mute); margin: 0; max-width: 600px; }
+
+  .vm-close {
+    position: absolute; top: 24px; right: 24px;
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--bg-2); border: 1px solid var(--line);
+    display: grid; place-items: center; cursor: pointer; color: var(--ink);
+    transition: background .15s ease, transform .15s ease;
+  }
+  .vm-close:hover { background: var(--bg-3); transform: rotate(90deg); }
+
+  .vm-rail {
+    display: grid; gap: 10px;
+    padding: 28px 64px 0;
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .vm-rail-step { display: flex; flex-direction: column; gap: 10px; }
+  .vm-rail-bar {
+    height: 4px; border-radius: 999px; background: var(--line);
+    transition: background .25s ease;
+  }
+  .vm-rail-step.done .vm-rail-bar,
+  .vm-rail-step.active .vm-rail-bar { background: var(--gold); }
+  .vm-rail-meta { display: flex; gap: 10px; align-items: center; }
+  .vm-rail-dot {
+    width: 22px; height: 22px; border-radius: 50%;
+    display: grid; place-items: center;
+    font-family: var(--mono); font-size: 11px; font-weight: 600;
+    background: var(--bg-2); color: var(--ink-mute);
+    transition: background .2s ease, color .2s ease;
+  }
+  .vm-rail-step.active .vm-rail-dot { background: var(--gold); color: var(--ink); }
+  .vm-rail-step.done .vm-rail-dot { background: var(--ink); color: var(--bg); }
+  .vm-rail-label {
+    font-size: 12.5px; color: var(--ink-mute); font-weight: 500;
+  }
+  .vm-rail-step.active .vm-rail-label { color: var(--ink); font-weight: 600; }
+
+  .vm-body {
+    padding: 40px 64px;
+    min-height: 360px;
+  }
+  .vm-body.enter { animation: vm-step .35s ease; }
+  @keyframes vm-step {
+    from { opacity: 0; transform: translateY(8px) }
+    to { opacity: 1; transform: none }
+  }
+
+  .vm-step-head { margin-bottom: 32px; }
+  .vm-step-head .ki {
+    font-family: var(--body); font-size: 11px; font-weight: 600;
+    letter-spacing: .24em; text-transform: uppercase;
+    color: var(--gold-deep); margin-bottom: 14px; display: block;
+  }
+  .vm-step-head h2 {
+    font-family: var(--display); font-weight: 400;
+    font-size: clamp(26px, 2.8vw, 38px); line-height: 1.1;
+    letter-spacing: -.005em;
+    margin: 0 0 10px;
+  }
+  .vm-step-head p { margin: 0; color: var(--ink-mute); font-size: 16px; line-height: 1.6; max-width: 600px; }
+
+  /* service cards */
+  .vm-services { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .vm-service {
+    display: flex; align-items: stretch; gap: 0; padding: 0;
+    background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 12px;
+    cursor: pointer; overflow: hidden; text-align: left; font: inherit; color: var(--ink);
+    transition: transform .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .vm-service:hover { transform: translateY(-2px); border-color: var(--line); }
+  .vm-service.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .vm-service .thumb { width: 120px; flex-shrink: 0; min-height: 110px; }
+  .vm-service .sb {
+    padding: 22px 24px; flex: 1; display: flex; flex-direction: column;
+    justify-content: center; gap: 6px; position: relative;
+  }
+  .vm-service .sb h3 { font-family: var(--display); font-size: 24px; font-weight: 500; margin: 0; }
+  .vm-service .sb p { font-size: 14px; line-height: 1.45; margin: 0; color: var(--ink-mute); }
+  .vm-service.on .sb p { color: rgba(247,243,235,.7); }
+  .vm-service .popular {
+    position: absolute; top: 12px; right: 14px;
+    font-size: 10px; letter-spacing: .22em; text-transform: uppercase;
+    font-weight: 600; color: var(--gold-deep);
+  }
+  .vm-service.on .popular { color: var(--gold); }
+
+  /* party counters */
+  .vm-party { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 660px; }
+  .vm-party .pc {
+    padding: 24px 26px; background: var(--bg-2); border-radius: 12px;
+    border: 1px solid var(--line-2);
+  }
+  .vm-party h3 { font-family: var(--display); font-size: 22px; font-weight: 500; margin: 0 0 4px; }
+  .vm-party .sub { color: var(--ink-mute); font-size: 13px; margin: 0 0 16px; }
+  .vm-party .ctrls { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+  .vm-party .ctrls button {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid var(--ink); background: var(--ink); color: var(--bg);
+    font-size: 18px; line-height: 1; cursor: pointer;
+    font-family: var(--body);
+    transition: transform .12s ease;
+  }
+  .vm-party .ctrls button:active { transform: scale(.92); }
+  .vm-party .ctrls button.minus { background: transparent; color: var(--ink); border-color: var(--line); }
+  .vm-party .ctrls button:disabled { color: var(--line); border-color: var(--line); cursor: default; background: transparent; }
+  .vm-party .val { font-family: var(--display); font-size: 34px; font-weight: 500; min-width: 40px; text-align: center; }
+  .vm-total { margin-top: 28px; color: var(--ink-mute); font-size: 14px; }
+  .vm-total strong { color: var(--ink); font-family: var(--display); font-size: 18px; }
+
+  /* chip groups */
+  .vm-lbl {
+    display: block; font-family: var(--body); font-size: 11px; font-weight: 600;
+    letter-spacing: .22em; text-transform: uppercase;
+    color: var(--ink-mute); margin-bottom: 12px;
+  }
+  .vm-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+  .vm-chip {
+    padding: 10px 16px; border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--bg-2); color: var(--ink-2);
+    font-family: var(--body); font-size: 13.5px; font-weight: 500; cursor: pointer;
+    transition: background .15s, border-color .15s, color .15s;
+  }
+  .vm-chip:hover { border-color: var(--ink); }
+  .vm-chip.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .vm-chip.on.gold { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+
+  /* radio cards */
+  .vm-radios { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .vm-radio {
+    padding: 22px 26px; border-radius: 12px; text-align: left; cursor: pointer;
+    border: 1px solid var(--line-2); background: var(--bg-2); color: var(--ink);
+    font: inherit; display: flex; align-items: flex-start; gap: 18px;
+    transition: transform .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .vm-radio:hover { transform: translateY(-2px); border-color: var(--line); }
+  .vm-radio.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .vm-radio .bullet {
+    width: 18px; height: 18px; border-radius: 50%; margin-top: 5px; flex-shrink: 0;
+    border: 2px solid var(--line); background: transparent;
+    transition: border-color .15s, background .15s;
+  }
+  .vm-radio.on .bullet { border-color: var(--gold); background: var(--gold); }
+  .vm-radio h3 { font-family: var(--display); font-size: 22px; font-weight: 500; margin: 0 0 4px; }
+  .vm-radio p { margin: 0; font-size: 13.5px; color: var(--ink-mute); line-height: 1.5; }
+  .vm-radio.on p { color: rgba(247,243,235,.7); }
+
+  /* inputs */
+  .vm-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 700px; }
+  .vm-field { display: flex; flex-direction: column; gap: 8px; }
+  .vm-field label {
+    font-family: var(--body); font-size: 11px; font-weight: 600;
+    letter-spacing: .22em; text-transform: uppercase; color: var(--ink-mute);
+  }
+  .vm-field input, .vm-textarea {
+    padding: 14px 16px;
+    border: 1px solid var(--line); background: var(--bg-2); border-radius: 10px;
+    font-family: var(--body); font-size: 14.5px; color: var(--ink);
+    outline: none; transition: border-color .15s, background .15s;
+    width: 100%;
+  }
+  .vm-field input:focus, .vm-textarea:focus { border-color: var(--ink); background: var(--bg); }
+  .vm-textarea { resize: vertical; min-height: 92px; }
+  .vm-privacy { margin-top: 32px; font-size: 13px; color: var(--ink-mute); max-width: 640px; line-height: 1.55; }
+
+  /* footer */
+  .vm-foot {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 24px 64px; border-top: 1px solid var(--line-2);
+    background: var(--bg);
+  }
+  .vm-back {
+    padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line);
+    background: transparent; font-family: var(--body); font-size: 13.5px; font-weight: 500;
+    color: var(--ink-mute); cursor: pointer;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .vm-back:hover:not(:disabled) { background: var(--bg-2); color: var(--ink); }
+  .vm-back:disabled { color: var(--line); border-color: var(--line-2); cursor: default; }
+  .vm-step-meta { font-size: 12.5px; color: var(--ink-mute); font-family: var(--mono); letter-spacing: .04em; }
+  .vm-next {
+    padding: 14px 26px; border-radius: 999px; border: 1px solid var(--ink);
+    background: var(--ink); color: var(--bg); font-family: var(--body);
+    font-size: 14px; font-weight: 500; cursor: pointer;
+    transition: background .18s ease, transform .18s ease;
+    display: inline-flex; align-items: center; gap: 10px;
+  }
+  .vm-next:hover:not(:disabled) { background: #000; transform: translateY(-1px); }
+  .vm-next:hover:not(:disabled) .arr { transform: translateX(3px); }
+  .vm-next .arr { transition: transform .2s ease; }
+  .vm-next:disabled { opacity: .35; cursor: not-allowed; }
+
+  /* done */
+  .vm-done { text-align: center; padding: 32px 20px 12px; max-width: 620px; margin: 0 auto; }
+  .vm-check {
+    width: 84px; height: 84px; border-radius: 50%; background: var(--gold);
+    margin: 0 auto 26px; display: grid; place-items: center;
+    box-shadow: 0 12px 30px -10px rgba(200,162,77,.45);
+  }
+  .vm-done h2 {
+    font-family: var(--display); font-weight: 400;
+    font-size: clamp(32px, 3.6vw, 52px); line-height: 1.04;
+    letter-spacing: -.01em;
+    margin: 22px 0 18px;
+  }
+  .vm-done h2 .it { font-style: italic; color: var(--gold-deep); }
+  .vm-done > p { font-size: 16.5px; color: var(--ink-mute); line-height: 1.65; margin: 0 0 32px; }
+  .vm-done .actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+  @media (max-width: 760px) {
+    .visit-modal { padding: 12px; }
+    .vm-head, .vm-body, .vm-foot { padding-left: 28px; padding-right: 28px; }
+    .vm-rail { padding-left: 28px; padding-right: 28px; grid-template-columns: repeat(6, 1fr); }
+    .vm-rail-label { display: none; }
+    .vm-services, .vm-radios, .vm-fields { grid-template-columns: 1fr; }
+    .vm-party { grid-template-columns: 1fr; }
+    .vm-service .thumb { width: 80px; min-height: 100px; }
+    .vm-head h1 { font-size: 32px; }
+    .vm-step-head h2 { font-size: 24px; }
+  }
+
+  /* ── MINISTRY MODAL ── */
+  .min-modal {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(22,20,18,.7);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    display: none; overflow-y: auto;
+    padding: 40px 24px;
+  }
+  .min-modal.open { display: block; animation: vm-fade .25s ease; }
+
+  .mm-card {
+    max-width: 1080px; margin: 0 auto;
+    background: var(--bg); border-radius: 14px;
+    overflow: hidden; position: relative;
+    box-shadow: 0 30px 80px -20px rgba(0,0,0,.45), 0 2px 8px rgba(0,0,0,.12);
+    animation: vm-rise .32s cubic-bezier(.2,.7,.2,1);
+  }
+
+  .mm-hero {
+    position: relative; width: 100%; aspect-ratio: 16/7;
+    background: var(--ink); overflow: hidden;
+  }
+  .mm-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .mm-hero::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(22,20,18,.15) 0%, rgba(22,20,18,.85) 100%);
+  }
+  .mm-hero-text {
+    position: absolute; left: 56px; right: 56px; bottom: 40px;
+    color: var(--bg); z-index: 1;
+  }
+  .mm-hero-cat {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-size: 11px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase;
+    color: var(--gold-light); margin-bottom: 14px;
+  }
+  .mm-hero-cat::before { content: ""; width: 24px; height: 1px; background: var(--gold); }
+  .mm-hero h1 {
+    font-family: var(--display); font-weight: 400;
+    font-size: clamp(40px, 5vw, 64px); line-height: 1.02; letter-spacing: -.018em;
+    margin: 0; max-width: 720px;
+  }
+  .mm-hero h1 .it { font-style: italic; color: var(--gold-light); }
+  .mm-close {
+    position: absolute; top: 22px; right: 22px; z-index: 2;
+    width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(247,243,235,.14); backdrop-filter: blur(8px);
+    border: 1px solid rgba(247,243,235,.22);
+    display: grid; place-items: center; cursor: pointer; color: var(--bg);
+    transition: background .15s ease, transform .15s ease;
+  }
+  .mm-close:hover { background: rgba(247,243,235,.24); transform: rotate(90deg); }
+
+  .mm-body {
+    padding: 48px 56px 8px;
+    display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px;
+  }
+  .mm-lede {
+    font-size: 19px; line-height: 1.6; color: var(--ink); margin: 0 0 26px;
+    font-weight: 400;
+  }
+  .mm-desc { color: var(--ink-mute); font-size: 15.5px; line-height: 1.7; margin: 0 0 18px; }
+
+  .mm-meta { display: flex; flex-direction: column; gap: 0; }
+  .mm-meta-row {
+    display: grid; grid-template-columns: 90px 1fr; gap: 20px;
+    padding: 16px 0; border-bottom: 1px solid var(--line-2);
+    align-items: baseline;
+  }
+  .mm-meta-row:last-child { border-bottom: none; }
+  .mm-meta-row .l {
+    font-size: 10.5px; letter-spacing: .24em; text-transform: uppercase;
+    font-weight: 600; color: var(--gold-deep);
+  }
+  .mm-meta-row .v {
+    font-family: var(--display); font-size: 18px; color: var(--ink); line-height: 1.35;
+  }
+  .mm-meta-row .v small {
+    display: block; font-family: var(--body); font-size: 13px; color: var(--ink-mute);
+    margin-top: 4px; line-height: 1.5;
+  }
+
+  .mm-cta {
+    padding: 28px 56px 56px;
+    display: flex; gap: 12px; flex-wrap: wrap;
+    border-top: 1px solid var(--line-2);
+    margin-top: 28px;
+    background: var(--bg-2);
+  }
+
+  @media (max-width: 800px) {
+    .min-modal { padding: 12px; }
+    .mm-hero { aspect-ratio: 4/3; }
+    .mm-hero-text { left: 28px; right: 28px; bottom: 28px; }
+    .mm-hero h1 { font-size: 34px; }
+    .mm-body { grid-template-columns: 1fr; gap: 28px; padding: 32px 28px 0; }
+    .mm-cta { padding: 24px 28px 36px; }
+  }
+
+  /* ── TWEAKS PANEL ── */
+  .tweaks-panel {
+    position: fixed; right: 20px; bottom: 20px; z-index: 200;
+    width: 320px; max-width: calc(100vw - 40px);
+    background: var(--bg); color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 24px 60px -16px rgba(0,0,0,.35), 0 2px 8px rgba(0,0,0,.1);
+    font-family: var(--body);
+    display: none;
+    overflow: hidden;
+    animation: tp-in .25s ease;
+  }
+  .tweaks-panel.open { display: block; }
+  @keyframes tp-in { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
+
+  .tp-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 18px;
+    background: var(--ink); color: var(--bg);
+    border-bottom: 1px solid var(--line-2);
+  }
+  .tp-head .title {
+    font-family: var(--display); font-size: 18px; font-weight: 500;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .tp-head .title::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold); display: inline-block;
+  }
+  .tp-close {
+    background: transparent; border: none; color: rgba(247,243,235,.7);
+    cursor: pointer; padding: 4px; line-height: 1;
+    transition: color .15s ease;
+  }
+  .tp-close:hover { color: var(--bg); }
+
+  .tp-body { padding: 18px; display: flex; flex-direction: column; gap: 18px; max-height: 70vh; overflow-y: auto; }
+
+  .tp-section {
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .tp-section-label {
+    font-size: 10.5px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase;
+    color: var(--gold-deep);
+    padding-bottom: 6px; border-bottom: 1px solid var(--line-2);
+  }
+
+  .tp-toggle {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    cursor: pointer; user-select: none;
+  }
+  .tp-toggle-meta { display: flex; flex-direction: column; gap: 2px; }
+  .tp-toggle-meta .name { font-size: 14px; font-weight: 500; color: var(--ink); }
+  .tp-toggle-meta .desc { font-size: 12px; color: var(--ink-mute); line-height: 1.4; }
+  .tp-switch {
+    flex-shrink: 0;
+    width: 38px; height: 22px; border-radius: 999px;
+    background: var(--line); position: relative;
+    transition: background .2s ease;
+    cursor: pointer; border: none; padding: 0;
+  }
+  .tp-switch::before {
+    content: ""; position: absolute; top: 3px; left: 3px;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--bg); transition: transform .2s ease;
+    box-shadow: 0 1px 2px rgba(0,0,0,.2);
+  }
+  .tp-switch.on { background: var(--ink); }
+  .tp-switch.on::before { transform: translateX(16px); }
+
+  .tp-segmented {
+    display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
+    gap: 0; background: var(--bg-2); border: 1px solid var(--line-2);
+    border-radius: 999px; padding: 4px;
+  }
+  .tp-seg-btn {
+    padding: 7px 10px; border-radius: 999px; border: none; background: transparent;
+    font-family: var(--body); font-size: 12.5px; font-weight: 500; color: var(--ink-mute);
+    cursor: pointer; transition: background .15s, color .15s;
+  }
+  .tp-seg-btn.on { background: var(--ink); color: var(--bg); }
+
+  .tp-swatches { display: flex; gap: 8px; }
+  .tp-swatch {
+    width: 28px; height: 28px; border-radius: 50%;
+    cursor: pointer; border: 2px solid transparent;
+    transition: transform .15s ease, border-color .15s ease;
+  }
+  .tp-swatch:hover { transform: scale(1.08); }
+  .tp-swatch.on { border-color: var(--ink); }
+
+  .tp-foot {
+    padding: 12px 18px; border-top: 1px solid var(--line-2);
+    font-size: 11px; color: var(--ink-mute);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<!-- Service strip -->
+<div class="service-strip">
+  <div class="ss-now"><span class="gold-dot"></span><span style="color:rgba(247,243,235,.92);font-weight:500">This Sunday · 10:00 am</span><span class="ss-addr" style="margin-left:14px">Vicarage Street, Nuneaton</span></div>
+  <div class="service-strip-links">
+    <a href="#sermons">Watch live</a>
+    <a href="#give">Give</a>
+    <a href="#contact">Prayer line</a>
+  </div>
+</div>
+
+<!-- Nav -->
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#home" class="logo">
+      <span class="logo-mark">L</span>
+      <span class="logo-name">
+        <span class="a">The Liberty Family</span>
+        <span class="b">Church</span>
+      </span>
+    </a>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#vision">Vision</a>
+      <a href="#ministries">Ministries</a>
+      <a href="#sermons">Sermons</a>
+      <a href="#events">Events</a>
+      <a href="#family">Family</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#give" class="give">Give</a>
+      <a href="#visit" class="btn btn-gold" data-visit-open>Plan a visit <span class="arr">→</span></a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-img"></div>
+  <div class="hero-vignette"></div>
+  <div class="hero-content">
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <div class="l">No. 24 · This Sunday</div>
+        <div class="v">"When you walk through fire, you will not be burned." — Isaiah 43</div>
+      </div>
+      <div class="hero-meta-item" style="text-align:right;align-items:flex-end">
+        <div class="l">Liberty Family Church</div>
+        <div class="v">Est. 2011 · Nuneaton</div>
+      </div>
+    </div>
+
+    <div class="hero-headline">
+      <h1>Welcome<br/><span class="it">home.</span></h1>
+    </div>
+
+    <div class="hero-bottom">
+      <p class="hero-tagline">A discipleship-driven, family-centred church in Nuneaton — helping people experience hope, freedom and purpose through practical Christian living. There's a seat saved for you on Sunday.</p>
+      <div class="hero-actions">
+        <a href="#visit" class="btn btn-gold" data-visit-open>Plan your visit <span class="arr">→</span></a>
+        <a href="#sermons" class="btn btn-ghost-light">Watch a sermon</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WELCOME -->
+<section class="welcome" id="about">
+  <div class="wrap">
+    <div class="welcome-grid">
+      <div>
+        <div class="sec-eyebrow">Welcome</div>
+        <h2 class="sec-title">Inspiring people to imagine, believe and live the life God intends.</h2>
+      </div>
+      <div class="welcome-body">
+        <p>
+          We exist to help people and families encounter God, grow in
+          discipleship, discover purpose, and bring transformation into their
+          everyday lives — at home, at work, and in the streets we share.
+        </p>
+        <p>
+          Whether you've followed Jesus for forty years or you're just curious
+          about who he is, you'll find a warm welcome, honest teaching, and
+          people who'll learn your name. Pentecostal in tradition, practical
+          in expression. We hold tightly to the Bible, lightly to ourselves,
+          and warmly to one another.
+        </p>
+        <div class="welcome-pull">
+          <div class="item"><div class="n">600</div><div class="l">In our family</div></div>
+          <div class="item"><div class="n">15</div><div class="l">Years in Nuneaton</div></div>
+          <div class="item"><div class="n">1</div><div class="l">Service each week</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROOMS / MINISTRIES bento -->
+<section class="rooms" id="ministries">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-eyebrow">Ministries</div>
+        <h2 class="sec-title">A place to belong, <span class="it">in every season of life.</span></h2>
+      </div>
+      <a class="btn btn-ghost" href="#ministries">All ministries <span class="arr">→</span></a>
+    </div>
+
+    <div class="rooms-grid">
+      <div class="room room-1" data-ministry="sundays">
+        <div class="img stock" style="width:100%;height:100%">
+          <img src="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=1600&auto=format&fit=crop&q=80" alt="Hands raised in worship at Sunday gathering">
+        </div>
+        <div class="room-overlay">
+          <span class="room-num">— 01</span>
+          <span class="room-cat">Sundays</span>
+          <h3 class="room-title">Worship together</h3>
+          <p class="room-desc">11:00 am ·. Children's church.</p>
+          <span class="room-arr">→</span>
+        </div>
+      </div>
+      <div class="room room-2" data-ministry="kids">
+        <div class="img stock" style="width:100%;height:100%">
+          <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=1200&auto=format&fit=crop&q=80" alt="Children at craft table">
+        </div>
+        <div class="room-overlay">
+          <span class="room-num">— 02</span>
+          <span class="room-cat">Children · 0–11</span>
+          <h3 class="room-title">Liberty Kids</h3>
+          <p class="room-desc">Safe, joyful, age-appropriate teaching every Sunday.</p>
+          <span class="room-arr">→</span>
+        </div>
+      </div>
+      <div class="room room-3" data-ministry="youth">
+        <div class="img stock" style="width:100%;height:100%">
+          <img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?w=1200&auto=format&fit=crop&q=80" alt="Young people gathered together as friends">
+        </div>
+        <div class="room-overlay">
+          <span class="room-num">— 03</span>
+          <span class="room-cat">Youth · 11–18</span>
+          <h3 class="room-title">Friday nights</h3>
+          <p class="room-desc">Games, real conversation, mentors who learn your name.</p>
+          <span class="room-arr">→</span>
+        </div>
+      </div>
+      <div class="room room-4" data-ministry="groups">
+        <div class="img stock" style="width:100%;height:100%">
+          <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?w=1200&auto=format&fit=crop&q=80" alt="Diverse small group around a table">
+        </div>
+        <div class="room-overlay">
+          <span class="room-num">— 04</span>
+          <span class="room-cat">Community Groups</span>
+          <h3 class="room-title">Church in the park</h3>
+          <p class="room-desc">Faith lived in real friendships. </p>
+          <span class="room-arr">→</span>
+        </div>
+      </div>
+      <div class="room room-5" data-ministry="discipleship">
+        <div class="img stock" style="width:100%;height:100%">
+          <img src="https://images.unsplash.com/photo-1573497019418-b400bb3ab074?w=1200&auto=format&fit=crop&q=80" alt="Two women in honest conversation over coffee">
+        </div>
+        <div class="room-overlay">
+          <span class="room-num">— 05</span>
+          <span class="room-cat">Men & Women</span>
+          <h3 class="room-title">Honest conversation</h3>
+          <p class="room-desc">Discipleship class. 
+Everyone talks. 10 am</p>
+          <span class="room-arr">→</span>
+        </div>
+      </div>
+      <div class="room room-6" data-ministry="cares">
+        <div class="img stock" style="width:100%;height:100%">
+          <img src="https://images.unsplash.com/photo-1593113616828-6f22bca04804?w=1600&auto=format&fit=crop&q=80" alt="Volunteers packing food parcels at the foodbank">
+        </div>
+        <div class="room-overlay">
+          <span class="room-num">— 06</span>
+          <span class="room-cat">Outreach</span>
+          <h3 class="room-title">Liberty Cares</h3>
+          <p class="room-desc">Foodbank, debt advice, ESOL classes. Loving the city we live in.</p>
+          <span class="room-arr">→</span>
+        </div>
+      </div>
+      <div class="room room-7" data-ministry="prayer">
+        <div class="img stock" style="width:100%;height:100%">
+          <img src="https://images.unsplash.com/photo-1518609878373-06d740f60d8b?w=1600&auto=format&fit=crop&q=80" alt="Hands joined in prayer at a Friday prayer gathering">
+        </div>
+        <div class="room-overlay">
+          <span class="room-num">— 07</span>
+          <span class="room-cat">Prayer</span>
+          <h3 class="room-title">Friday Prayer</h3>
+          <p class="room-desc">19:30 — the engine room of everything we do.</p>
+          <span class="room-arr">→</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES / PRINCIPLES -->
+<section class="principles" id="vision">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-eyebrow">Our way</div>
+        <h2 class="sec-title">Six convictions <span class="it">we keep coming back to.</span></h2>
+      </div>
+    </div>
+
+    <div class="principles-list">
+      <div class="principle-row">
+        <div class="principle-num">— 01</div>
+        <div class="principle-name">Jesus at the <span class="it">centre</span></div>
+        <p class="principle-desc">Not a programme, not a personality. The risen Christ is the gravity of everything we do.</p>
+      </div>
+      <div class="principle-row">
+        <div class="principle-num">— 02</div>
+        <div class="principle-name">Families <span class="it">strengthened</span></div>
+        <p class="principle-desc">Generations together. Children are not an interruption to ministry — they are the ministry.</p>
+      </div>
+      <div class="principle-row">
+        <div class="principle-num">— 03</div>
+        <div class="principle-name">Lives <span class="it">transformed</span></div>
+        <p class="principle-desc">The Gospel is good news for the whole person — head, heart, hands, habits.</p>
+      </div>
+      <div class="principle-row">
+        <div class="principle-num">— 04</div>
+        <div class="principle-name">Generations <span class="it">connected</span></div>
+        <p class="principle-desc">Twelve-year-olds and seventy-year-olds in the same room, eating the same meal, learning the same Lord.</p>
+      </div>
+      <div class="principle-row">
+        <div class="principle-num">— 05</div>
+        <div class="principle-name">Love <span class="it">demonstrated</span></div>
+        <p class="principle-desc">Faith is shown by the doing of it. Open tables, open homes, open hands.</p>
+      </div>
+      <div class="principle-row">
+        <div class="principle-num">— 06</div>
+        <div class="principle-name">Purpose <span class="it">discovered</span></div>
+        <p class="principle-desc">You were made on purpose, for a purpose. We help each other find and live it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERMON FEATURE -->
+<section class="sermon" id="sermons">
+  <div class="wrap">
+    <div class="sermon-grid">
+      <div class="sermon-vid">
+        <div class="img stock" style="width:100%;height:100%;border-radius:4px">
+          <img src="https://images.unsplash.com/photo-1507692049790-de58290a4334?w=1600&auto=format&fit=crop&q=80" alt="Pastor preaching on stage">
+        </div>
+        <button class="sermon-play" aria-label="Play sermon">
+          <svg width="26" height="28" viewBox="0 0 22 24" fill="none">
+            <path d="M2 1.7v20.6c0 1.3 1.4 2.1 2.5 1.4l16-10.3c1-.7 1-2.2 0-2.8L4.5.3C3.4-.4 2 .4 2 1.7Z" fill="#161412"/>
+          </svg>
+        </button>
+      </div>
+      <div>
+        <div class="sec-eyebrow">Latest teaching</div>
+        <div class="sermon-meta">SERIES · ANXIETY  ·  PART 03 OF 06  ·  38 MIN</div>
+        <h2 class="sermon-title">
+          When you walk through the fire, <span class="it">you will not be burned.</span>
+        </h2>
+        <p class="sermon-blurb">
+          Pastor Daniel opens Isaiah 43 and shows how God's presence — not the
+          absence of trouble — is the deepest promise of the Gospel.
+        </p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn btn-gold" href="#sermons">Watch now <span class="arr">→</span></a>
+          <a class="btn btn-ghost-light" href="#sermons">Browse archive</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ticker">
+      <div class="ticker-label">— Recent series</div>
+      <div class="ticker-track">
+        <div class="ticker-item">The God Who Walks With Us</div>
+        <div class="ticker-item">A Long Obedience</div>
+        <div class="ticker-item">Sermon on the Mount</div>
+        <div class="ticker-item">Family Rhythms</div>
+        <div class="ticker-item">Acts · Restless Spirit</div>
+        <div class="ticker-item">Psalms for Mondays</div>
+        <div class="ticker-item">The God Who Walks With Us</div>
+        <div class="ticker-item">A Long Obedience</div>
+        <div class="ticker-item">Sermon on the Mount</div>
+        <div class="ticker-item">Family Rhythms</div>
+        <div class="ticker-item">Acts · Restless Spirit</div>
+        <div class="ticker-item">Psalms for Mondays</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MINISTRY DETAIL MODAL -->
+<div class="min-modal" id="min-modal" role="dialog" aria-modal="true" aria-labelledby="mm-title">
+  <div class="mm-card">
+    <div class="mm-hero">
+      <img id="mm-img" alt="">
+      <button class="mm-close" aria-label="Close" data-min-close>
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 2l10 10M12 2L2 12"/></svg>
+      </button>
+      <div class="mm-hero-text">
+        <span class="mm-hero-cat" id="mm-cat"></span>
+        <h1 id="mm-title"></h1>
+      </div>
+    </div>
+    <div class="mm-body">
+      <div>
+        <p class="mm-lede" id="mm-lede"></p>
+        <div id="mm-desc"></div>
+      </div>
+      <div class="mm-meta" id="mm-meta"></div>
+    </div>
+    <div class="mm-cta" id="mm-cta"></div>
+  </div>
+</div>
+
+<!-- EVENTS calendar -->
+<section class="events" id="events">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-eyebrow">Calendar</div>
+        <h2 class="sec-title">What's happening <span class="it">at Liberty.</span></h2>
+      </div>
+      <a class="btn btn-ghost" href="#events">All events <span class="arr">→</span></a>
+    </div>
+
+    <div class="events-cal">
+      <div class="events-month">
+        <div class="m">May</div>
+        <div class="y">— 2026</div>
+        <div class="nav-btn">
+          <button aria-label="Previous month">←</button>
+          <button aria-label="Next month">→</button>
+        </div>
+      </div>
+      <div class="events-list">
+        <a class="event" href="#events">
+          <div class="event-date">12</div>
+          <div>
+            <div class="event-day">Sat · 12:30</div>
+            <span class="event-cat fam">Family</span>
+          </div>
+          <div class="event-info">
+            <h3>Family Picnic in Hyde Park</h3>
+            <p>Bring a blanket. We'll bring the sandwiches.</p>
+          </div>
+          <span class="event-arr">→</span>
+        </a>
+        <a class="event" href="#events">
+          <div class="event-date">17</div>
+          <div>
+            <div class="event-day">Sun · 10:00 & 18:00</div>
+            <span class="event-cat">Sunday</span>
+          </div>
+          <div class="event-info">
+            <h3>Sunday  service</h3>
+            <p>Eight new stories of grace. Come celebrate with us.</p>
+          </div>
+          <span class="event-arr">→</span>
+        </a>
+        <a class="event" href="#events">
+          <div class="event-date">23</div>
+          <div>
+            <div class="event-day">Fri · 19:00</div>
+            <span class="event-cat you">Youth</span>
+          </div>
+          <div class="event-info">
+            <h3>Youth Friday — Pizza & Worship</h3>
+            <p>Ages 11–18. New friends welcome.</p>
+          </div>
+          <span class="event-arr">→</span>
+        </a>
+        <a class="event" href="#events">
+          <div class="event-date">28</div>
+          <div>
+            <div class="event-day">Wed · 19:30</div>
+            <span class="event-cat">Prayer</span>
+          </div>
+          <div class="event-info">
+            <h3>Weekly prayer gathering</h3>
+            <p>An hour of worship and intercession on Zoom</p>
+          </div>
+          <span class="event-arr">→</span>
+        </a>
+        <a class="event" href="#events">
+          <div class="event-date">02</div>
+          <div>
+            <div class="event-day">Mon · all week</div>
+            <span class="event-cat com">Community</span>
+          </div>
+          <div class="event-info">
+            <h3>Liberty Cares — Foodbank Drive</h3>
+            <p>Helping our neighbours through the cost-of-living squeeze.</p>
+          </div>
+          <span class="event-arr">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAMILY collage -->
+<section class="family" id="family">
+  <div class="wrap">
+    <div class="family-grid">
+      <div class="family-text">
+        <div class="sec-eyebrow">Children & Family</div>
+        <h2 class="sec-title">Bring the whole family. <span class="it">We've got the kids.</span></h2>
+        <p>
+          Safe, joyful, age-appropriate teaching for every age, every Sunday.
+          Trained, DBS-checked volunteers. Parents — exhale. We'll meet you at the door.
+        </p>
+        <div class="family-bullets">
+          <div class="family-bullet">
+            <span class="age">0–2</span>
+            <span class="what"><b>Crèche.</b> Quiet space with a video link to the auditorium.</span>
+          </div>
+          <div class="family-bullet">
+            <span class="age">3–7</span>
+            <span class="what"><b>Liberty Littles.</b> Story, song, snack, prayer.</span>
+          </div>
+          <div class="family-bullet">
+            <span class="age">8–11</span>
+            <span class="what"><b>Liberty Kids.</b> Bible discovery, games, real questions.</span>
+          </div>
+          <div class="family-bullet">
+            <span class="age">11–18</span>
+            <span class="what"><b>Youth.</b> Friday nights, summer camp, mentors who learn your name.</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn btn-gold" href="#family">Children & Family <span class="arr">→</span></a>
+          <a class="btn btn-ghost-light" href="#visit" data-visit-open>Plan a visit</a>
+        </div>
+      </div>
+      <div class="family-collage">
+        <div class="cell c1"><div class="img stock"><img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=1200&auto=format&fit=crop&q=80" alt="Kids at craft table"></div></div>
+        <div class="cell c2"><div class="img stock"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=900&auto=format&fit=crop&q=80" alt="Father and toddler"></div></div>
+        <div class="cell c3"><div class="img stock"><img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?w=1200&auto=format&fit=crop&q=80" alt="Youth circle"></div></div>
+        <div class="cell c4"><div class="img stock"><img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=900&auto=format&fit=crop&q=80" alt="Teen reading"></div></div>
+        <span class="badge">family-shaped</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY / TESTIMONY -->
+<section class="story">
+  <div class="wrap-tight">
+    <div class="story-grid">
+      <div class="story-img">
+        <div class="img stock" style="width:100%;height:100%"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=1200&auto=format&fit=crop&q=80" alt="Rachel, member portrait"></div>
+      </div>
+      <div>
+        <div class="story-q">"</div>
+        <p class="story-text">Liberty Family Church is a family-centred church with a strong emphasis on discipleship and living the life of Christ in the outside world.</p>
+        <div class="story-attr">
+          <div class="story-avatar">R</div>
+          <div class="meta">
+            <div class="name">Tosin · Member since 2022</div>
+            <div class="role">Father of two. Choir Leader</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT BAND -->
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div class="visit-card">
+      <div class="left">
+        <div class="sec-eyebrow" style="color:var(--ink-2)">First time?</div>
+        <h2>We'll save you a seat.
+</h2>
+        <p>
+          Tell us a little about you and we'll have someone meet you at the
+          door, walk your kids in, and answer any questions. No advance notice
+          needed — but it makes Sunday smoother.
+        </p>
+        <a class="btn btn-ink" href="#visit" data-visit-open>Plan your visit <span class="arr">→</span></a>
+
+        <div class="visit-info">
+          <div>
+            <div class="row"><span class="l">Sundays</span><span class="v">10:00 </span></div>
+            <div class="row"><span class="l">Service</span><span class="v">~60 min</span></div>
+          </div>
+          <div style="border-left:1px solid rgba(22,20,18,.12); padding-left:32px">
+            <div class="row"><span class="l">Children</span><span class="v">0–11 every service</span></div>
+            <div class="row"><span class="l">Parking</span><span class="v">£1, off-site</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="right">
+        <div class="img stock" style="width:100%;height:100%"><img src="https://images.unsplash.com/photo-1438032005730-c779502df39b?w=1600&auto=format&fit=crop&q=80" alt="Welcome team at front entrance"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="wrap">
+    <div class="news-grid">
+      <div>
+        <div class="sec-eyebrow">Stay close</div>
+        <h2 class="sec-title">A short <span class="it">letter on Fridays.</span></h2>
+      </div>
+      <div>
+        <p style="font-size:17px; line-height:1.65; color:var(--ink-mute); max-width:480px; margin:0 0 28px">
+          Sermon links, the week's events, a short prayer, and one
+          good thing happening in our family. Five minutes, Friday morning.
+        </p>
+        <form class="news-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Thanks ✓';">
+          <input type="email" placeholder="your@email.com" aria-label="Email address" required>
+          <button type="submit">Subscribe</button>
+        </form>
+        <div class="news-meta">No spam. Unsubscribe in one click.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="logo">
+          <span class="logo-mark">L</span>
+          <span class="logo-name">
+            <span class="a">Liberty Family</span>
+            <span class="b">Church</span>
+          </span>
+        </a>
+        <p class="verse">"Knowing God and making Him known."</p>
+        <p class="desc">A discipleship-driven, family-centred church helping people experience hope, freedom and purpose through practical Christian living.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.5a3 3 0 0 0-2.1-2.1C18 6 12 6 12 6s-6 0-7.9.4A3 3 0 0 0 2 8.5C1.6 10.4 1.6 12 1.6 12s0 1.6.4 3.5a3 3 0 0 0 2.1 2.1C6 18 12 18 12 18s6 0 7.9-.4a3 3 0 0 0 2.1-2.1c.4-1.9.4-3.5.4-3.5s0-1.6-.4-3.5ZM10 15V9l5 3-5 3Z"/></svg></a>
+          <a href="#" aria-label="Spotify"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M7 9.5c3-1 7-1 10 .5M7.5 13c2.5-.8 6-.8 8.5.5M8 16.5c2-.6 5-.6 7 .5"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V6h-3a3 3 0 0 0-3 3v2H8v3h3v7h3v-7h2.5l.5-3H14V9.5c0-.3.2-.5.5-.5H14Z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Visit</h4>
+        <ul>
+          <li><a href="#visit" data-visit-open>Plan a visit</a></li>
+          <li><a href="#visit">Service times</a></li>
+          <li><a href="#family">Children & Family</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Discover</h4>
+        <ul>
+          <li><a href="#about">About us</a></li>
+          <li><a href="#vision">Vision & Mission</a></li>
+          <li><a href="#ministries">Ministries</a></li>
+          <li><a href="#sermons">Sermons</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Engage</h4>
+        <ul>
+          <li><a href="#events">Events</a></li>
+          <li><a href="#give">Give</a></li>
+          <li><a href="#contact">Prayer requests</a></li>
+          <li><a href="#contact">Volunteer</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Find us</h4>
+        <ul>
+          <li>Vicarage Street</li>
+          <li>Nuneaton, Warwickshire</li>
+          <li>+44 736 589 5738</li>
+          <li>Info@thelibertfamilychurch.co.uk</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>© 2026 Liberty Family Church · Charity No. 0000000</div>
+      <div class="meta">
+        <span>Sundays · 10:00 & 18:00</span>
+        <span data-tweak-target="wednesday-meta">Wednesdays · 19:30</span>
+        <span>Vicarage Street, Nuneaton</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- PLAN A VISIT MODAL -->
+<div class="visit-modal" id="visit-modal" role="dialog" aria-modal="true" aria-labelledby="vm-title">
+  <div class="vm-card">
+    <div class="vm-head">
+      <button class="vm-close" aria-label="Close" data-visit-close>
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 2l10 10M12 2L2 12"/></svg>
+      </button>
+      <span class="kicker">Plan a visit</span>
+      <h1 id="vm-title">We'll save you a seat,<br/><span class="it">and the good coffee.</span></h1>
+      <p class="lede">A two-minute form. Someone from the welcome team will be looking out for you, walk your kids to their stream, and answer any questions.</p>
+    </div>
+    <div class="vm-rail" id="vm-rail"></div>
+    <div class="vm-body" id="vm-body"></div>
+    <div class="vm-foot" id="vm-foot">
+      <button class="vm-back" id="vm-back">← Back</button>
+      <span class="vm-step-meta" id="vm-meta">Step 1 of 5</span>
+      <button class="vm-next" id="vm-next">Continue <span class="arr">→</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- TWEAKS PANEL -->
+<div class="tweaks-panel" id="tweaks-panel" role="dialog" aria-label="Tweaks">
+  <div class="tp-head">
+    <div class="title">Tweaks</div>
+    <button class="tp-close" id="tp-close" aria-label="Close tweaks">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 2l10 10M12 2L2 12"/></svg>
+    </button>
+  </div>
+  <div class="tp-body">
+    <div class="tp-section">
+      <div class="tp-section-label">Service offerings</div>
+      <label class="tp-toggle">
+        <span class="tp-toggle-meta">
+          <span class="name">Wednesday · 19:30</span>
+          <span class="desc">Midweek prayer & teaching</span>
+        </span>
+        <button class="tp-switch" id="tp-wed" aria-label="Toggle Wednesday service"></button>
+      </label>
+      <label class="tp-toggle">
+        <span class="tp-toggle-meta">
+          <span class="name">Alpha night</span>
+          <span class="desc">Tuesday evening, exploring faith</span>
+        </span>
+        <button class="tp-switch" id="tp-alpha" aria-label="Toggle Alpha night"></button>
+      </label>
+    </div>
+
+    <div class="tp-section">
+      <div class="tp-section-label">Accent palette</div>
+      <div class="tp-swatches" id="tp-accent" role="radiogroup" aria-label="Accent color">
+        <button class="tp-swatch" data-accent="gold"       style="background:#C8A24D" aria-label="Gold"></button>
+        <button class="tp-swatch" data-accent="olive"      style="background:#78866B" aria-label="Olive"></button>
+        <button class="tp-swatch" data-accent="terracotta" style="background:#C97B63" aria-label="Terracotta"></button>
+      </div>
+    </div>
+
+    <div class="tp-section">
+      <div class="tp-section-label">Header</div>
+      <label class="tp-toggle">
+        <span class="tp-toggle-meta">
+          <span class="name">Top service strip</span>
+          <span class="desc">"This Sunday · 10:00 am…" bar</span>
+        </span>
+        <button class="tp-switch" id="tp-strip" aria-label="Toggle top service strip"></button>
+      </label>
+    </div>
+  </div>
+  <div class="tp-foot">Changes apply live and persist to the file.</div>
+</div>
+
+<script>
+  // ── Tweak defaults (persisted via editmode markers) ──
+  window.TWEAKS = /*EDITMODE-BEGIN*/{
+    "showWednesday": false,
+    "showAlpha": false,
+    "accentColor": "gold",
+    "topStrip": true
+  }/*EDITMODE-END*/;
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      // Skip if this anchor is configured to open the Visit modal
+      if (a.hasAttribute('data-visit-open')) return;
+      const id = a.getAttribute('href').slice(1);
+      const el = document.getElementById(id);
+      if (el) {
+        e.preventDefault();
+        const top = el.getBoundingClientRect().top + window.scrollY - 60;
+        window.scrollTo({top, behavior: 'smooth'});
+        history.replaceState(null, '', '#'+id);
+      }
+    });
+  });
+
+  /* ────────── PLAN A VISIT — multi-step modal ────────── */
+  (function(){
+    const STEPS = [
+      { id:'service', label:"Pick a service" },
+      { id:'who',     label:"Who's coming" },
+      { id:'family',  label:"Family details" },
+      { id:'about',   label:"About you" },
+      { id:'contact', label:"How to find you" },
+      { id:'done',    label:"All set" },
+    ];
+    const TOTAL_INPUT_STEPS = 5;
+
+    const state = {
+      step: 0,
+      service: '',
+      party: { adults: 2, teens: 0, kids: 0 },
+      kidsAges: [],
+      accessibility: [],
+      background: '',
+      name: '', email: '', phone: '', referrer: '', notes: '',
+    };
+
+    const allServices = [
+      { id:'sun-10',   h:'Sunday School · 10:00',    b:"60 min · full kids' programme",                cls:'img-olive',      popular:true },
+      { id:'sun-18',   h:'Sunday · 11:00',    b:"60 min · younger crowd, simpler kids' programme", cls:'img-terracotta' },
+      { id:'wed-1930', h:'Wednesday · 19:30', b:'Midweek prayer & teaching · no kids\u2019 programme', cls:'img-gold' },
+      { id:'alpha',    h:'Alpha night',       b:'Tuesday evening · for anyone exploring faith',    cls:'img-ink' },
+    ];
+    function visibleServices(){
+      return allServices.filter(s => {
+        if (s.id === 'wed-1930' && !window.TWEAKS.showWednesday) return false;
+        if (s.id === 'alpha'    && !window.TWEAKS.showAlpha)     return false;
+        return true;
+      });
+    }
+    let services = visibleServices();
+    const serviceMap = Object.fromEntries(allServices.map(s => [s.id, s.h]));
+
+    const accessOpts = ['Step-free access','BSL interpreter','Quiet space','Hearing loop','Food allergies'];
+    const ageOpts = ['0–2','3–5','6–8','9–11'];
+    const journeyOpts = [
+      { v:'new',       h:"I'm new to all this",         b:"Faith is unfamiliar — I'm just curious." },
+      { v:'returning', h:"I'm coming back to faith",    b:"It's been a while. I'm finding my way again." },
+      { v:'moving',    h:"I'm a Christian, new here",   b:"Looking for a church to call home." },
+      { v:'visiting',  h:"Just visiting",               b:"In town and want to drop in for a Sunday." },
+    ];
+
+    const $modal = document.getElementById('visit-modal');
+    const $rail  = document.getElementById('vm-rail');
+    const $body  = document.getElementById('vm-body');
+    const $foot  = document.getElementById('vm-foot');
+    const $back  = document.getElementById('vm-back');
+    const $next  = document.getElementById('vm-next');
+    const $meta  = document.getElementById('vm-meta');
+
+    function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+    function canNext(){
+      if (state.step === 0) return !!state.service;
+      if (state.step === 4) return state.name.trim() && state.email.trim();
+      return true;
+    }
+
+    function renderRail(){
+      $rail.innerHTML = STEPS.map((s, i) => {
+        const cls = i < state.step ? 'done' : (i === state.step ? 'active' : '');
+        const dot = i < state.step ? '✓' : (i + 1);
+        return `<div class="vm-rail-step ${cls}">
+          <div class="vm-rail-bar"></div>
+          <div class="vm-rail-meta">
+            <span class="vm-rail-dot">${dot}</span>
+            <span class="vm-rail-label">${esc(s.label)}</span>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function stepService(){
+      return `
+        <div class="vm-step-head">
+          <span class="ki">Step 01</span>
+          <h2>When would you like to visit?</h2>
+          <p>No commitment yet — pick what suits, you can change closer to the time.</p>
+        </div>
+        <div class="vm-services">
+          ${services.map(s => `
+            <button class="vm-service ${state.service === s.id ? 'on' : ''}" data-service="${s.id}">
+              <div class="thumb img ${s.cls}"></div>
+              <div class="sb">
+                ${s.popular ? `<span class="popular">Most popular</span>` : ''}
+                <h3>${esc(s.h)}</h3>
+                <p>${esc(s.b)}</p>
+              </div>
+            </button>`).join('')}
+        </div>`;
+    }
+
+    function stepWho(){
+      const groups = [
+        { k:'adults', h:'Adults', b:'Including yourself' },
+        { k:'teens',  h:'Teens',  b:'Ages 12–17' },
+        { k:'kids',   h:'Children', b:'Ages 0–11' },
+      ];
+      const total = state.party.adults + state.party.teens + state.party.kids;
+      return `
+        <div class="vm-step-head">
+          <span class="ki">Step 02</span>
+          <h2>Who's coming with you?</h2>
+          <p>So we can prepare the right kids' rooms and warmth of welcome.</p>
+        </div>
+        <div class="vm-party">
+          ${groups.map(g => `
+            <div class="pc">
+              <h3>${g.h}</h3>
+              <p class="sub">${g.b}</p>
+              <div class="ctrls">
+                <button class="minus" data-party="${g.k}" data-delta="-1" ${state.party[g.k]===0?'disabled':''}>−</button>
+                <span class="val">${state.party[g.k]}</span>
+                <button class="plus"  data-party="${g.k}" data-delta="1">+</button>
+              </div>
+            </div>`).join('')}
+        </div>
+        <p class="vm-total">Total in your party: <strong>${total}</strong></p>`;
+    }
+
+    function stepFamily(){
+      const hasKids = state.party.kids > 0;
+      return `
+        <div class="vm-step-head">
+          <span class="ki">Step 03</span>
+          <h2>A few practical details.</h2>
+          <p>${hasKids ? "We want every visit to feel restful — for parents and kids alike." : "No kids in your party? Just a couple of optional questions."}</p>
+        </div>
+        ${hasKids ? `
+          <div style="margin-bottom:28px">
+            <span class="vm-lbl">Approximate ages of children</span>
+            <div class="vm-chips">
+              ${ageOpts.map(a => `<button class="vm-chip ${state.kidsAges.includes(a)?'on':''}" data-age="${a}">${a}</button>`).join('')}
+            </div>
+          </div>` : ''}
+        <div>
+          <span class="vm-lbl">Anything we should know to help you feel at home?</span>
+          <div class="vm-chips">
+            ${accessOpts.map(a => `<button class="vm-chip gold ${state.accessibility.includes(a)?'on':''}" data-access="${a}">${esc(a)}</button>`).join('')}
+          </div>
+          <span class="vm-lbl">Anything else?</span>
+          <textarea class="vm-textarea" id="vm-notes" rows="3"
+            placeholder="e.g. 'first time at a church, ever — please don't make a fuss of us'">${esc(state.notes)}</textarea>
+        </div>`;
+    }
+
+    function stepAbout(){
+      return `
+        <div class="vm-step-head">
+          <span class="ki">Step 04</span>
+          <h2>Where are you on the journey?</h2>
+          <p>Optional — but it helps us think about who to introduce you to. There are no wrong answers.</p>
+        </div>
+        <div class="vm-radios">
+          ${journeyOpts.map(o => `
+            <button class="vm-radio ${state.background === o.v ? 'on' : ''}" data-bg="${o.v}">
+              <span class="bullet"></span>
+              <span>
+                <h3>${esc(o.h)}</h3>
+                <p>${esc(o.b)}</p>
+              </span>
+            </button>`).join('')}
+        </div>`;
+    }
+
+    function stepContact(){
+      const fields = [
+        { k:'name',     l:'Your name',                 ph:"What you'd like to be called", type:'text' },
+        { k:'email',    l:'Email',                     ph:'So we can confirm',             type:'email' },
+        { k:'phone',    l:'Phone (optional)',          ph:'For day-of changes',            type:'tel' },
+        { k:'referrer', l:'How did you hear about us?',ph:'A friend, Google, walking past…',type:'text' },
+      ];
+      return `
+        <div class="vm-step-head">
+          <span class="ki">Step 05</span>
+          <h2>How should we look out for you?</h2>
+          <p>Just enough so a real person can reach out and welcome you.</p>
+        </div>
+        <div class="vm-fields">
+          ${fields.map(f => `
+            <div class="vm-field">
+              <label for="vm-${f.k}">${esc(f.l)}</label>
+              <input id="vm-${f.k}" data-input="${f.k}" type="${f.type}" placeholder="${esc(f.ph)}" value="${esc(state[f.k])}">
+            </div>`).join('')}
+        </div>
+        <p class="vm-privacy">We'll never share your details. We use them only to welcome you and follow up after your visit. You can ask us to delete your information at any time.</p>`;
+    }
+
+    function stepDone(){
+      const first = (state.name.trim().split(' ')[0]) || 'friend';
+      return `
+        <div class="vm-done">
+          <div class="vm-check">
+            <svg width="34" height="34" viewBox="0 0 28 28" fill="none">
+              <path d="M5 14.5l5.5 5.5L23 7.5" stroke="#1F1F1F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="ki" style="font-family:var(--body); font-size:11px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--gold-deep);">You're booked in.</span>
+          <h2>Thank you, ${esc(first)}.<br/><span class="it">We can't wait to meet you.</span></h2>
+          <p>We've sent a confirmation to <strong style="color:var(--ink)">${esc(state.email || 'your email')}</strong> with all the practical details for <strong style="color:var(--ink)">${esc(serviceMap[state.service] || 'your visit')}</strong>. A member of the welcome team will be looking out for you at the door.</p>
+          <div class="actions">
+            <button class="btn btn-ink" data-visit-close>Back to the site</button>
+            <a class="btn btn-ghost" href="#sermons" data-visit-close-link>Listen to a sermon first</a>
+          </div>
+        </div>`;
+    }
+
+    function renderBody(){
+      const renderers = [stepService, stepWho, stepFamily, stepAbout, stepContact, stepDone];
+      $body.innerHTML = renderers[state.step]();
+      // restart enter animation
+      $body.classList.remove('enter');
+      void $body.offsetWidth;
+      $body.classList.add('enter');
+    }
+
+    function renderFoot(){
+      if (state.step >= TOTAL_INPUT_STEPS) {
+        $foot.style.display = 'none';
+        return;
+      }
+      $foot.style.display = 'flex';
+      $back.disabled = state.step === 0;
+      $meta.textContent = `Step ${state.step + 1} of ${TOTAL_INPUT_STEPS}`;
+      $next.innerHTML = (state.step === TOTAL_INPUT_STEPS - 1)
+        ? 'Submit <span class="arr">→</span>'
+        : 'Continue <span class="arr">→</span>';
+      $next.disabled = !canNext();
+    }
+
+    function render(){ renderRail(); renderBody(); renderFoot(); }
+
+    function go(delta){
+      const target = Math.max(0, Math.min(STEPS.length - 1, state.step + delta));
+      if (target === state.step) return;
+      state.step = target;
+      render();
+    }
+
+    function openModal(){
+      $modal.classList.add('open');
+      document.body.classList.add('vm-lock');
+      render();
+    }
+    function closeModal(){
+      $modal.classList.remove('open');
+      document.body.classList.remove('vm-lock');
+    }
+    function resetAndClose(){
+      closeModal();
+      // brief delay so user doesn't see the reset
+      setTimeout(() => {
+        state.step = 0;
+        state.service = '';
+        state.party = { adults: 2, teens: 0, kids: 0 };
+        state.kidsAges = []; state.accessibility = [];
+        state.background = '';
+        state.name = ''; state.email = ''; state.phone = ''; state.referrer = ''; state.notes = '';
+      }, 350);
+    }
+
+    // ── Event delegation inside the modal ──
+    $body.addEventListener('click', (e) => {
+      const svc = e.target.closest('[data-service]');
+      if (svc) { state.service = svc.dataset.service; render(); return; }
+
+      const party = e.target.closest('[data-party]');
+      if (party) {
+        const k = party.dataset.party;
+        const d = parseInt(party.dataset.delta, 10);
+        state.party[k] = Math.max(0, state.party[k] + d);
+        render(); return;
+      }
+
+      const age = e.target.closest('[data-age]');
+      if (age) {
+        const a = age.dataset.age;
+        state.kidsAges = state.kidsAges.includes(a)
+          ? state.kidsAges.filter(x => x !== a)
+          : [...state.kidsAges, a];
+        render(); return;
+      }
+
+      const acc = e.target.closest('[data-access]');
+      if (acc) {
+        const a = acc.dataset.access;
+        state.accessibility = state.accessibility.includes(a)
+          ? state.accessibility.filter(x => x !== a)
+          : [...state.accessibility, a];
+        render(); return;
+      }
+
+      const bg = e.target.closest('[data-bg]');
+      if (bg) { state.background = bg.dataset.bg; render(); return; }
+    });
+
+    $body.addEventListener('input', (e) => {
+      const inp = e.target.closest('[data-input]');
+      if (inp) {
+        state[inp.dataset.input] = inp.value;
+        // only re-render the foot for the "name+email" gate
+        renderFoot();
+        return;
+      }
+      if (e.target.id === 'vm-notes') {
+        state.notes = e.target.value;
+      }
+    });
+
+    $back.addEventListener('click', () => go(-1));
+    $next.addEventListener('click', () => { if (canNext()) go(+1); });
+
+    // Open / close wiring
+    document.addEventListener('click', (e) => {
+      const opener = e.target.closest('[data-visit-open]');
+      if (opener) { e.preventDefault(); openModal(); return; }
+      const closer = e.target.closest('[data-visit-close]');
+      if (closer) { e.preventDefault(); resetAndClose(); return; }
+      const closeLink = e.target.closest('[data-visit-close-link]');
+      if (closeLink) { resetAndClose(); /* allow nav */ return; }
+      // backdrop click
+      if (e.target === $modal) resetAndClose();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!$modal.classList.contains('open')) return;
+      if (e.key === 'Escape') resetAndClose();
+      if (e.key === 'ArrowRight' && canNext()) go(+1);
+      if (e.key === 'ArrowLeft' && state.step > 0) go(-1);
+    });
+
+    // Expose for the Tweaks panel
+    window.__visitModal = {
+      refresh: () => {
+        services = visibleServices();
+        if (state.service && !services.find(s => s.id === state.service)) state.service = '';
+        if ($modal.classList.contains('open')) render();
+      },
+    };
+  })();
+
+  // Active nav link based on intersection
+  const sections = ['about','vision','sermons','ministries','events','family'];
+  const links = document.querySelectorAll('.nav-links a');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const id = e.target.id;
+        links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#'+id));
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  sections.forEach(id => { const el = document.getElementById(id); if (el) observer.observe(el); });
+
+  /* ────────── TWEAKS PANEL ────────── */
+  (function(){
+    const T = window.TWEAKS;
+    const $panel  = document.getElementById('tweaks-panel');
+    const $close  = document.getElementById('tp-close');
+    const $wed    = document.getElementById('tp-wed');
+    const $alpha  = document.getElementById('tp-alpha');
+    const $strip  = document.getElementById('tp-strip');
+    const $accent = document.getElementById('tp-accent');
+
+    const ACCENT_THEMES = {
+      gold:       { gold:'#C8A24D', goldDeep:'#A4823A', goldLight:'#E5C97D' },
+      olive:      { gold:'#78866B', goldDeep:'#5d6b51', goldLight:'#A3B196' },
+      terracotta: { gold:'#C97B63', goldDeep:'#A85B43', goldLight:'#E2A48E' },
+    };
+
+    function applyAll(){
+      // Wednesday — re-filter visit modal services AND footer meta
+      if (window.__visitModal) window.__visitModal.refresh();
+      const wedMeta = document.querySelector('[data-tweak-target="wednesday-meta"]');
+      if (wedMeta) wedMeta.style.display = T.showWednesday ? '' : 'none';
+
+      // Top service strip
+      const strip = document.querySelector('.service-strip');
+      if (strip) strip.style.display = T.topStrip ? '' : 'none';
+
+      // Accent palette — update CSS variables
+      const theme = ACCENT_THEMES[T.accentColor] || ACCENT_THEMES.gold;
+      document.documentElement.style.setProperty('--gold',       theme.gold);
+      document.documentElement.style.setProperty('--gold-deep',  theme.goldDeep);
+      document.documentElement.style.setProperty('--gold-light', theme.goldLight);
+
+      // Sync panel UI
+      $wed.classList.toggle('on',   !!T.showWednesday);
+      $alpha.classList.toggle('on', !!T.showAlpha);
+      $strip.classList.toggle('on', !!T.topStrip);
+      $accent.querySelectorAll('.tp-swatch').forEach(sw => {
+        sw.classList.toggle('on', sw.dataset.accent === T.accentColor);
+      });
+    }
+
+    function setTweak(patch){
+      Object.assign(T, patch);
+      applyAll();
+      try {
+        window.parent.postMessage({ type: '__edit_mode_set_keys', edits: patch }, '*');
+      } catch (e) { /* no-op outside iframe */ }
+    }
+
+    // Panel show/hide protocol — register BEFORE announcing
+    window.addEventListener('message', (e) => {
+      const d = e.data || {};
+      if (d.type === '__activate_edit_mode')   $panel.classList.add('open');
+      if (d.type === '__deactivate_edit_mode') $panel.classList.remove('open');
+    });
+    try {
+      window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+    } catch (e) { /* no-op */ }
+
+    $close.addEventListener('click', () => {
+      $panel.classList.remove('open');
+      try { window.parent.postMessage({ type: '__edit_mode_dismissed' }, '*'); } catch (e) {}
+    });
+
+    $wed.addEventListener('click',   () => setTweak({ showWednesday: !T.showWednesday }));
+    $alpha.addEventListener('click', () => setTweak({ showAlpha:     !T.showAlpha     }));
+    $strip.addEventListener('click', () => setTweak({ topStrip:      !T.topStrip      }));
+    $accent.addEventListener('click', (e) => {
+      const sw = e.target.closest('[data-accent]');
+      if (sw) setTweak({ accentColor: sw.dataset.accent });
+    });
+
+    applyAll();
+  })();
+  /* ────────── MINISTRY DETAIL MODAL ────────── */
+  (function(){
+    const MINISTRIES = {
+      sundays: {
+        cat: 'Sundays · Worship',
+        title: ["Worship ", "<span class='it'>together.</span>"].join(''),
+        img: 'https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=1800&auto=format&fit=crop&q=85',
+        lede: "Every Sunday at 11:00 — a full service with sung worship, teaching from the Bible, and space to respond. About 75 minutes. Children leave for their own programme part-way through.",
+        desc: [
+          "Our Sunday gathering is the heartbeat of the week. We sing, we hear the Bible opened up plainly, we pray for one another, and we share communion together once a month.",
+          "Coffee is free, hot, and ready from 10:30. Stick around afterwards — most people do."
+        ],
+        meta: [
+          ['When',  "Every Sunday · 11:00 am<small>~75 minutes · doors 10:30</small>"],
+          ['Where', "Vicarage Street<small>Step-free entrance · car park behind the building</small>"],
+          ['For',   "Everyone<small>First-timers especially welcome. Dress how you like.</small>"],
+        ],
+        ctas: [
+          ['btn-ink',  'Plan your visit →', 'data-visit-open'],
+          ['btn-ghost','Listen to a recent sermon', 'href="#sermons"'],
+        ],
+      },
+      kids: {
+        cat: 'Children · 0–11',
+        title: ["Liberty ", "<span class='it'>Kids.</span>"].join(''),
+        img: 'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=1800&auto=format&fit=crop&q=85',
+        lede: "A safe, joyful programme that runs alongside the Sunday service. Three age groups, trained leaders, and teaching built on the same passage the grown-ups are hearing.",
+        desc: [
+          "Every leader is DBS-checked and safeguarding-trained. There's a sign-in/sign-out system, a buzzer for parents if a child needs them, and a separate toddler space with toys for under-2s.",
+          "It's loud, kind, and the songs are catchy enough that the parents end up humming them on the way home."
+        ],
+        meta: [
+          ['Ages',     "0–2 · 3–5 · 6–11<small>Three rooms, age-appropriate teaching</small>"],
+          ['When',     "Every Sunday · 11:15 am<small>Children join the service for the first 15 min</small>"],
+          ['Safeguarding', "Fully DBS-checked team<small>Sign-in/out, parent buzzer, allergy register</small>"],
+        ],
+        ctas: [
+          ['btn-gold', 'Plan a family visit →', 'data-visit-open'],
+          ['btn-ghost','Children & Family page', 'href="#family"'],
+        ],
+      },
+      youth: {
+        cat: 'Youth · 11–18',
+        title: ["Young ", "<span class='it'>leaders.</span>"].join(''),
+        img: 'https://images.unsplash.com/photo-1529390079861-591de354faf5?w=1800&auto=format&fit=crop&q=85',
+        lede: "Friday night youth — games, food, a short talk, real conversation. Mentors who learn your name and stick around past your teenage years.",
+        desc: [
+          "Two streams (11–13 and 14–18), but they always start and end together. Summer camp in August, weekends away each term, a one-to-one mentor available to every young person who wants one.",
+          "We work hard to make this the safest, kindest, least-cringe space in any teenager's week."
+        ],
+        meta: [
+          ['When',  "Fridays · 7:00–9:30 pm<small>Term time · plus three weekends away a year</small>"],
+          ['Where', "Vicarage Street · the Hangar<small>Side entrance, lit blue on Fridays</small>"],
+          ['Cost',  "Free<small>Summer camp subsidised — talk to us if it's tight</small>"],
+        ],
+        ctas: [
+          ['btn-ink',  'Talk to the youth team', 'href="#contact"'],
+          ['btn-ghost','Parents — read our safeguarding policy', 'href="#contact"'],
+        ],
+      },
+      groups: {
+        cat: 'Community Groups',
+        title: ["Church in ", "<span class='it'>the park.</span>"].join(''),
+        img: 'https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?w=1800&auto=format&fit=crop&q=85',
+        lede: "Small groups of 8–14 people that meet midweek in homes, cafés, and parks across the city. Where real friendships form and faith is lived out in everyday life.",
+        desc: [
+          "Each group eats together, opens the Bible together, prays for each other, and walks through life as a small family. Some are by neighbourhood, some by life stage — there's one near you.",
+          "If you're new, we'll introduce you to a host and you can visit any group for a few weeks before deciding."
+        ],
+        meta: [
+          ['Where',  "All across the city<small>15+ groups · homes, parks, cafés</small>"],
+          ['When',   "Weekly · midweek<small>Most meet Tuesday or Wednesday evening</small>"],
+          ['Size',   "8–14 people<small>Small enough to know everyone</small>"],
+        ],
+        ctas: [
+          ['btn-ink',  'Find a group near you', 'href="#contact"'],
+          ['btn-ghost','How groups work', 'href="#about"'],
+        ],
+      },
+      discipleship: {
+        cat: 'Men & Women',
+        title: ["Honest ", "<span class='it'>conversation.</span>"].join(''),
+        img: 'https://images.unsplash.com/photo-1573497019418-b400bb3ab074?w=1800&auto=format&fit=crop&q=85',
+        lede: "A six-week discipleship class for anyone wanting to take faith deeper. No experts, no scripted answers — just an honest room where everyone talks.",
+        desc: [
+          "Separate men's and women's groups meet Saturday mornings — coffee from 9:30, conversation 10:00 to 11:30. We work through one short book of the Bible a term, slowly.",
+          "Built for people new to faith and people who've followed Jesus for forty years. The questions are the same; the listening is what matters."
+        ],
+        meta: [
+          ['When',  "Saturdays · 10:00–11:30 am<small>Coffee from 9:30 · six-week terms</small>"],
+          ['Where', "Vicarage Street · upstairs lounge<small>Childcare available — book ahead</small>"],
+          ['Cost',  "Free<small>£8 book at first session, optional</small>"],
+        ],
+        ctas: [
+          ['btn-ink',  'Sign up for the next term', 'href="#contact"'],
+          ['btn-ghost','Listen to a past series', 'href="#sermons"'],
+        ],
+      },
+      cares: {
+        cat: 'Outreach',
+        title: ["Liberty ", "<span class='it'>Cares.</span>"].join(''),
+        img: 'https://images.unsplash.com/photo-1593113616828-6f22bca04804?w=1800&auto=format&fit=crop&q=85',
+        lede: "The practical, in-the-streets side of our church family. Foodbank, debt advice, free ESOL classes, friendship for people who are lonely. Loving the city we live in.",
+        desc: [
+          "We run the largest foodbank in the borough, in partnership with the local council, schools, and four other churches. 200+ families served every week.",
+          "Volunteers come from every part of our church and every part of the city — no faith required to help. If you want to give back, this is the front door."
+        ],
+        meta: [
+          ['Foodbank',     "Tue & Thu · 10–14:00<small>Side entrance, Vicarage Street · referral or walk-in</small>"],
+          ['Debt advice',  "By appointment<small>Free, confidential, faith-neutral · CAP-accredited</small>"],
+          ['ESOL',         "Wed · 19:00<small>Free English classes, all levels · crèche provided</small>"],
+        ],
+        ctas: [
+          ['btn-gold', 'Volunteer with Liberty Cares', 'href="#contact"'],
+          ['btn-ghost','Get help', 'href="#contact"'],
+        ],
+      },
+      prayer: {
+        cat: 'Prayer',
+        title: ["Friday ", "<span class='it'>Prayer on Zoom.</span>"].join(''),
+        img: 'https://images.unsplash.com/photo-1518609878373-06d740f60d8b?w=1800&auto=format&fit=crop&q=85',
+        lede: "The engine room of everything we do. A weekly gathering for worship, intercession, and listening — for the church, the city, and the world.",
+        desc: [
+          "Open to absolutely everyone — newcomers, doubters, the bone-tired. The format is simple: sung worship, a Scripture read, then small groups to pray as the Spirit leads.",
+          "If you've never prayed out loud and don't want to start tonight, that's fine. Sit, listen, be carried."
+        ],
+        meta: [
+          ['When',  "Fridays · 7:30 pm<small>~90 minutes </small>"],
+          ['Where', "Zoom"],
+          ['Prayer requests', "Always confidential<small>Submit anonymously online or in person</small>"],
+        ],
+        ctas: [
+          ['btn-ink',  'Submit a prayer request', 'href="#contact"'],
+          ['btn-ghost','Join the session', 'data-visit-open'],
+        ],
+      },
+    };
+
+    const $modal = document.getElementById('min-modal');
+    const $img   = document.getElementById('mm-img');
+    const $cat   = document.getElementById('mm-cat');
+    const $title = document.getElementById('mm-title');
+    const $lede  = document.getElementById('mm-lede');
+    const $desc  = document.getElementById('mm-desc');
+    const $meta  = document.getElementById('mm-meta');
+    const $cta   = document.getElementById('mm-cta');
+
+    function open(id){
+      const m = MINISTRIES[id];
+      if (!m) return;
+      $img.src = m.img;
+      $img.alt = '';
+      $cat.textContent = m.cat;
+      $title.innerHTML = m.title;
+      $lede.textContent = m.lede;
+      $desc.innerHTML = m.desc.map(p => `<p class="mm-desc">${p}</p>`).join('');
+      $meta.innerHTML = m.meta.map(([l, v]) =>
+        `<div class="mm-meta-row"><span class="l">${l}</span><span class="v">${v}</span></div>`
+      ).join('');
+      $cta.innerHTML = m.ctas.map(([cls, label, attr]) => {
+        const tag = attr.includes('href=') ? 'a' : 'button';
+        return `<${tag} class="btn ${cls}" ${attr}>${label}</${tag}>`;
+      }).join('');
+      $modal.classList.add('open');
+      document.body.classList.add('vm-lock');
+    }
+
+    function close(){
+      $modal.classList.remove('open');
+      document.body.classList.remove('vm-lock');
+    }
+
+    // Open on click of any room
+    document.querySelectorAll('[data-ministry]').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        open(el.dataset.ministry);
+      });
+    });
+
+    // Close on backdrop / close button
+    document.addEventListener('click', (e) => {
+      if (!$modal.classList.contains('open')) return;
+      const closer = e.target.closest('[data-min-close]');
+      if (closer) { e.preventDefault(); close(); return; }
+      if (e.target === $modal) close();
+    });
+
+    // Esc to close
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && $modal.classList.contains('open')) close();
+    });
+  })();
+</script>
+
+</body>
+</html>
